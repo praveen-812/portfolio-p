@@ -230,7 +230,7 @@ export default function Basecamp() {
 
         {/* Portrait & Developer Introduction Grid */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Organically Framed Portrait Column */}
+          {/* DISTINCT Basecamp Rainforest Foliage & Timber Shelf Composition */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -238,42 +238,75 @@ export default function Basecamp() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="flex justify-center lg:col-span-5"
           >
-            <div className="group relative w-full max-w-[300px] sm:max-w-[330px]" data-cursor="card">
-              {/* Soft natural emerald & sunlit gold halo (lightweight radial gradient) */}
+            <div className="group relative w-full max-w-[295px] sm:max-w-[332px]" data-cursor="card">
+              {/* Angled deep emerald-and-moss slate sanctuary backdrop behind portrait */}
               <div
                 aria-hidden="true"
-                className="hero-aura pointer-events-none absolute -inset-8 rounded-[2.6rem]"
+                className="pointer-events-none absolute -inset-4 -rotate-3 rounded-[1.8rem] border border-[#7cb554]/30 shadow-[0_24px_48px_-14px_rgba(2,10,5,0.9)] transition-all duration-500 group-hover:-rotate-1 group-hover:border-[#b0e274]/52"
                 style={{
-                  background:
-                    'radial-gradient(circle at 30% 22%, rgba(214, 168, 79, 0.2) 0%, rgba(74, 138, 72, 0.16) 44%, transparent 72%)',
+                  backgroundImage:
+                    'linear-gradient(150deg, rgba(22, 62, 36, 0.78) 0%, rgba(10, 26, 18, 0.92) 60%, rgba(7, 19, 12, 0.96) 100%), url(/images/jungle/stone-moss-texture.webp)',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundBlendMode: 'overlay',
                 }}
               />
 
-              {/* Sleek offset botanical outer hairline ring */}
+              {/* Subtle green radial canopy illumination */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-2.5 rounded-[2.1rem] border border-[#8baf55]/26 bg-[#0d2418]/30 transition-all duration-500 group-hover:scale-[1.015] group-hover:border-[#d6a84f]/42"
+                className="hero-aura pointer-events-none absolute -inset-10 rounded-[2.8rem]"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 68% 60% at 32% 28%, rgba(110, 196, 94, 0.24) 0%, rgba(23, 107, 69, 0.16) 44%, transparent 74%)',
+                }}
               />
 
-              {/* Subtle airy trailing jungle vine wisps draped delicately outside the top corners */}
+              {/* Real photographic tropical foliage peeking naturally behind left & right edges */}
               <img
-                src="/images/jungle/sprig-left.webp"
+                src="/images/jungle/foliage-left.webp"
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
                 decoding="async"
-                className="pointer-events-none absolute -top-4 -left-7 z-0 h-[58%] w-auto select-none object-contain opacity-80 transition-transform duration-700 group-hover:-rotate-3 sm:-left-9"
+                className="pointer-events-none absolute -bottom-7 -left-10 z-0 h-[58%] w-auto select-none object-contain opacity-88 drop-shadow-[0_10px_18px_rgba(2,9,5,0.8)] transition-transform duration-700 group-hover:-translate-x-1 group-hover:-rotate-2 sm:-left-12"
               />
               <img
-                src="/images/jungle/sprig-right.webp"
+                src="/images/jungle/foliage-right.webp"
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
                 decoding="async"
-                className="pointer-events-none absolute -top-4 -right-7 z-0 h-[54%] w-auto select-none object-contain opacity-80 transition-transform duration-700 group-hover:rotate-3 sm:-right-9"
+                className="pointer-events-none absolute -right-10 -bottom-6 z-0 h-[54%] w-auto select-none object-contain opacity-86 drop-shadow-[0_10px_18px_rgba(2,9,5,0.8)] transition-transform duration-700 group-hover:translate-x-1 group-hover:rotate-2 sm:-right-12"
               />
 
-              {/* Delicate small jungle leaves spaced cleanly around the outer border */}
+              {/* Natural hanging bark/branch lintel across the top edge with delicate moss buds */}
+              <svg
+                viewBox="0 0 360 36"
+                fill="none"
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-4 -right-5 -left-5 z-20 h-9 w-[calc(100%+2.5rem)] drop-shadow-[0_6px_10px_rgba(2,9,5,0.82)]"
+              >
+                <path
+                  d="M6 22C74 10 176 28 258 14C296 8 330 14 354 20"
+                  stroke="#503923"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M12 20C76 9 174 26 256 13C296 7 328 13 348 18"
+                  stroke="#8b6940"
+                  strokeWidth="2.2"
+                  strokeOpacity="0.65"
+                  strokeLinecap="round"
+                />
+                {/* Tiny fern/moss leaf sprouts perched along the branch */}
+                <path d="M46 14C42 4 50 0 56 8C54 14 50 15 46 14Z" fill="#68ab48" />
+                <path d="M122 18C128 9 138 11 134 20C129 22 124 20 122 18Z" fill="#85c455" />
+                <path d="M276 11C284 2 294 6 288 15C282 16 278 14 276 11Z" fill="#6fb04b" />
+              </svg>
+
+              {/* Small botanical leaves around outer sides */}
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
                 {BASECAMP_LEAVES.map((leaf) => (
                   <span
@@ -282,7 +315,7 @@ export default function Basecamp() {
                     style={{ transform: `rotate(${leaf.rot}deg)` }}
                   >
                     <span
-                      className="hero-leaf-idle block transition-transform duration-500 group-hover:scale-110"
+                      className="hero-leaf-idle block transition-transform duration-500 group-hover:scale-125 group-hover:rotate-6"
                       style={{ '--lr': '0deg', animationDelay: leaf.delay }}
                     >
                       <SmallBotanicalLeaf
@@ -294,19 +327,15 @@ export default function Basecamp() {
                 ))}
               </div>
 
-              {/* Refined Portrait Frame */}
-              <div className="relative z-10 overflow-hidden rounded-[1.85rem] border border-[#d6a84f]/38 bg-[#0b1b13]/90 p-2 shadow-[0_22px_48px_-20px_rgba(2,9,5,0.9)] transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#e8cb88]/62 group-hover:shadow-[0_26px_56px_-18px_rgba(2,9,5,0.94),0_0_24px_-10px_rgba(214,168,79,0.28)]">
-                {/* Soft sunlit edge sheen */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[1.85rem] opacity-50 transition-opacity duration-500 group-hover:opacity-85"
-                  style={{
-                    background:
-                      'linear-gradient(135deg, rgba(232, 203, 136, 0.18) 0%, transparent 32%, transparent 68%, rgba(139, 175, 85, 0.16) 100%)',
-                  }}
-                />
+              {/* Distinct Rectangular-Arch Gallery Frame (clearly different from Hero organic drop shape) */}
+              <div className="relative z-10 overflow-hidden rounded-2xl border-2 border-[#7eb855]/45 bg-[#091810]/94 p-2 shadow-[0_24px_52px_-18px_rgba(2,9,5,0.94)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:border-[#d6a84f]/70 group-hover:shadow-[0_28px_60px_-16px_rgba(2,9,5,0.96),0_0_28px_-8px_rgba(124,204,92,0.34)]">
+                {/* Rustic bronze-moss corner brackets */}
+                <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 z-20 h-4 w-4 border-t-2 border-l-2 border-[#d6a84f]/70" />
+                <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 z-20 h-4 w-4 border-t-2 border-r-2 border-[#d6a84f]/70" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 z-20 h-4 w-4 border-b-2 border-l-2 border-[#d6a84f]/70" />
+                <span aria-hidden="true" className="pointer-events-none absolute right-2 bottom-2 z-20 h-4 w-4 border-r-2 border-b-2 border-[#d6a84f]/70" />
 
-                <div className="relative aspect-square overflow-hidden rounded-[1.4rem] bg-[#08160f]">
+                <div className="relative aspect-square overflow-hidden rounded-xl bg-[#08160f]">
                   <img
                     src={PROFILE.profileImage}
                     alt={`${PROFILE.name} — ${PROFILE.role}`}

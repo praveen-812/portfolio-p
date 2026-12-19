@@ -79,11 +79,11 @@ export default function Contact() {
   };
 
   const inputClass =
-    'w-full rounded-xl border border-[#d6a84f]/18 bg-[#06120c]/85 px-4 py-3 text-sm text-[#f2efe6] placeholder-[#6f7d6c] outline-none transition focus:border-[#d6a84f]/65 focus:ring-2 focus:ring-[#d6a84f]/20';
+    'box-border block w-full min-w-0 max-w-full rounded-xl border border-[#d6a84f]/22 bg-[#06120c]/88 px-3.5 py-3 text-sm text-[#f2efe6] placeholder-[#6f7d6c] outline-none transition focus:border-[#8fd15c]/70 focus:ring-2 focus:ring-[#8fd15c]/20 sm:px-4';
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section id="contact" className="relative overflow-x-clip py-16 sm:py-24 lg:py-28">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <SectionHeading
           index="06"
           icon={Mail}
@@ -93,14 +93,14 @@ export default function Contact() {
           subtitle="Have an internship, junior developer role, or collaboration in mind? Send a note below or reach out directly on Instagram & email."
         />
 
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div className="grid w-full min-w-0 grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
           {/* Direct Channels Column — Twilight Forest Glass */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-4 lg:col-span-5"
+            className="flex w-full min-w-0 flex-col gap-4 lg:col-span-5"
           >
             {/* Instagram Spotlight — Warm Amber, Terracotta & Gold */}
             <a
@@ -108,49 +108,53 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="card"
-              className="jungle-glass jungle-glass-hover group relative overflow-hidden rounded-3xl border-[#d6a84f]/25 bg-[#08140e]/82 p-6"
+              className="jungle-glass jungle-glass-hover group relative w-full min-w-0 overflow-hidden rounded-2xl border-[#d6a84f]/25 bg-[#08140e]/84 p-4 sm:rounded-3xl sm:p-6"
             >
               <div
-                className="pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full bg-gradient-to-br from-[#d6a84f]/22 via-[#a6673d]/18 to-transparent blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full opacity-75 transition-opacity duration-500 group-hover:opacity-100"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(214, 168, 79, 0.2) 0%, rgba(166, 103, 61, 0.12) 45%, transparent 72%)',
+                }}
                 aria-hidden="true"
               />
-              <div className="relative z-10 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#e8cb88]/35 bg-gradient-to-tr from-[#654a32] via-[#a6673d] to-[#d6a84f] text-[#f2efe6] shadow-[0_8px_24px_-8px_rgba(214,168,79,0.45)]">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#e8cb88]/35 bg-gradient-to-tr from-[#654a32] via-[#a6673d] to-[#d6a84f] text-[#f2efe6] shadow-[0_8px_24px_-8px_rgba(214,168,79,0.45)] sm:h-12 sm:w-12">
                     <InstagramIcon className="h-5 w-5" />
                   </div>
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#e8cb88]">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#e8cb88]">
                       Instagram Profile
                     </p>
-                    <h3 className="font-display text-lg font-medium text-[#f2efe6]">
+                    <h3 className="font-display truncate text-base font-medium text-[#f2efe6] sm:text-lg">
                       {PROFILE.instagramHandle}
                     </h3>
                   </div>
                 </div>
-                <span className="rounded-full border border-[#d6a84f]/35 bg-[#654a32]/28 px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#e8cb88] transition group-hover:border-[#d6a84f]/65 group-hover:bg-[#654a32]/45">
+                <span className="shrink-0 rounded-full border border-[#d6a84f]/35 bg-[#654a32]/28 px-3 py-1.5 font-mono text-[11px] font-medium text-[#e8cb88] transition group-hover:border-[#d6a84f]/65 group-hover:bg-[#654a32]/45 sm:px-3.5">
                   Follow
                 </span>
               </div>
             </a>
 
-            {/* Email Card */}
+            {/* Email Card — Stacks cleanly on narrow mobile screens */}
             <div
               data-cursor="card"
-              className="jungle-glass rounded-3xl border-[#d6a84f]/18 bg-[#08140e]/82 p-6"
+              className="jungle-glass w-full min-w-0 rounded-2xl border-[#d6a84f]/18 bg-[#08140e]/84 p-4 sm:rounded-3xl sm:p-6"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#8baf55]/30 bg-[#176b45]/24 text-[#8baf55]">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#8baf55]/30 bg-[#176b45]/24 text-[#8baf55] sm:h-12 sm:w-12">
                     <Mail className="h-5 w-5" strokeWidth={1.7} />
                   </div>
-                  <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8baf55]">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8baf55]">
                       Email Address
                     </p>
                     <a
                       href={PROFILE.socials.email}
-                      className="font-display block truncate text-sm font-medium text-[#f2efe6] transition hover:text-[#e8cb88] sm:text-base"
+                      className="font-display block break-all text-sm font-medium text-[#f2efe6] transition hover:text-[#e8cb88] sm:truncate sm:text-base"
                     >
                       {PROFILE.email}
                     </a>
@@ -160,7 +164,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#d6a84f]/25 bg-[#06120c]/75 px-3 py-1.5 font-mono text-[11px] text-[#b6c0b2] transition hover:border-[#d6a84f]/55 hover:text-[#f2efe6]"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-full border border-[#d6a84f]/28 bg-[#06120c]/80 px-3.5 py-1.5 font-mono text-[11px] text-[#b6c0b2] transition hover:border-[#8fd15c]/60 hover:text-[#f2efe6] active:scale-95 sm:self-auto"
                   aria-label="Copy email address"
                 >
                   {copied ? (
@@ -177,7 +181,7 @@ export default function Contact() {
                 </button>
               </div>
 
-              <div className="mt-5 flex items-center gap-2 border-t border-[#d6a84f]/12 pt-4 text-xs text-[#b6c0b2]">
+              <div className="mt-4 flex items-center gap-2 border-t border-[#d6a84f]/12 pt-4 text-xs text-[#b6c0b2]">
                 <MapPin className="h-4 w-4 shrink-0 text-[#d6a84f]" strokeWidth={1.7} />
                 <span>
                   Based in {PROFILE.location} • Available for Remote &amp; On-site Roles
@@ -185,21 +189,21 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* GitHub & LinkedIn Row */}
-            <div className="grid grid-cols-2 gap-4">
+            {/* GitHub & LinkedIn Row — 1 col on tiny mobile, 2 cols from sm+ */}
+            <div className="grid w-full min-w-0 grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:gap-4">
               <a
                 href={PROFILE.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="card"
-                className="jungle-glass jungle-glass-hover flex items-center gap-3 rounded-2xl border-[#d6a84f]/16 bg-[#08140e]/82 p-4"
+                className="jungle-glass jungle-glass-hover flex min-w-0 items-center gap-3 rounded-2xl border-[#d6a84f]/16 bg-[#08140e]/84 p-3.5 sm:p-4"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#8baf55]/25 bg-[#176b45]/20 text-[#e8cb88]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#8baf55]/25 bg-[#176b45]/20 text-[#e8cb88]">
                   <GitHubIcon className="h-4 w-4" />
                 </div>
-                <div>
-                  <p className="font-display text-sm font-medium text-[#f2efe6]">GitHub</p>
-                  <p className="font-mono text-[10px] text-[#8d9b89]">Code &amp; Repos</p>
+                <div className="min-w-0">
+                  <p className="font-display truncate text-sm font-medium text-[#f2efe6]">GitHub</p>
+                  <p className="truncate font-mono text-[10px] text-[#8d9b89]">Code &amp; Repos</p>
                 </div>
               </a>
 
@@ -208,45 +212,49 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="card"
-                className="jungle-glass jungle-glass-hover flex items-center gap-3 rounded-2xl border-[#d6a84f]/16 bg-[#08140e]/82 p-4"
+                className="jungle-glass jungle-glass-hover flex min-w-0 items-center gap-3 rounded-2xl border-[#d6a84f]/16 bg-[#08140e]/84 p-3.5 sm:p-4"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d6a84f]/25 bg-[#654a32]/24 text-[#e8cb88]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#d6a84f]/25 bg-[#654a32]/24 text-[#e8cb88]">
                   <LinkedInIcon className="h-4 w-4" />
                 </div>
-                <div>
-                  <p className="font-display text-sm font-medium text-[#f2efe6]">LinkedIn</p>
-                  <p className="font-mono text-[10px] text-[#8d9b89]">Network</p>
+                <div className="min-w-0">
+                  <p className="font-display truncate text-sm font-medium text-[#f2efe6]">LinkedIn</p>
+                  <p className="truncate font-mono text-[10px] text-[#8d9b89]">Network</p>
                 </div>
               </a>
             </div>
           </motion.div>
 
-          {/* Interactive Contact Form */}
+          {/* Interactive Contact Form — Fixed responsive widths & padding */}
           <motion.form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             data-cursor="card"
-            className="jungle-glass relative overflow-hidden rounded-3xl border-[#d6a84f]/20 bg-[#08140e]/84 p-6 sm:p-9 lg:col-span-7"
+            className="jungle-glass relative w-full min-w-0 overflow-hidden rounded-2xl border-[#d6a84f]/22 bg-[#08140e]/86 p-5 sm:rounded-3xl sm:p-8 lg:col-span-7 lg:p-9"
             noValidate
           >
-            {/* Subtle golden firefly ambient corner */}
+            {/* Subtle golden firefly ambient corner (radial gradient, zero heavy blur) */}
             <div
-              className="pointer-events-none absolute -bottom-24 -right-24 h-60 w-60 rounded-full bg-[#d6a84f]/8 blur-3xl"
+              className="pointer-events-none absolute -right-20 -bottom-20 h-56 w-56 rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(214, 168, 79, 0.14) 0%, rgba(124, 196, 92, 0.08) 45%, transparent 72%)',
+              }}
               aria-hidden="true"
             />
 
-            <div className="relative z-10 mb-6 flex items-center gap-2.5">
-              <Feather className="h-4 w-4 text-[#d6a84f]" strokeWidth={1.75} />
-              <h3 className="font-display text-xl font-medium text-[#f2efe6]">
+            <div className="relative z-10 mb-5 flex items-center gap-2.5 sm:mb-6">
+              <Feather className="h-4 w-4 shrink-0 text-[#d6a84f]" strokeWidth={1.75} />
+              <h3 className="font-display text-lg font-medium text-[#f2efe6] sm:text-xl">
                 Send a Message
               </h3>
             </div>
 
-            <div className="relative z-10 grid gap-4 sm:grid-cols-2">
-              <div>
+            <div className="relative z-10 grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label
                   htmlFor="contact-name"
                   className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b6c0b2]"
@@ -265,7 +273,7 @@ export default function Contact() {
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="contact-email"
                   className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b6c0b2]"
@@ -285,7 +293,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="relative z-10 mt-4">
+            <div className="relative z-10 mt-4 min-w-0">
               <label
                 htmlFor="contact-subject"
                 className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b6c0b2]"
@@ -303,7 +311,7 @@ export default function Contact() {
               />
             </div>
 
-            <div className="relative z-10 mt-4">
+            <div className="relative z-10 mt-4 min-w-0">
               <label
                 htmlFor="contact-message"
                 className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b6c0b2]"

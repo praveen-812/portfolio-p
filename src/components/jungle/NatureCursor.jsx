@@ -107,17 +107,22 @@ export default function NatureCursor() {
   const [isPressed, setIsPressed] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [motes, setMotes] = useState([]);
+  const [ripples, setRipples] = useState([]);
 
   const visibleRef = useRef(false);
   const modeRef = useRef('default');
   const moteIdRef = useRef(1);
   const lastTrailRef = useRef(0);
+  const lastXRef = useRef(0);
+  const tiltTimerRef = useRef(null);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
+  const rawMoveTilt = useMotionValue(0);
 
   const ringX = useSpring(cursorX, { stiffness: 300, damping: 28, mass: 0.4 });
   const ringY = useSpring(cursorY, { stiffness: 300, damping: 28, mass: 0.4 });
+  const moveTilt = useSpring(rawMoveTilt, { stiffness: 220, damping: 20, mass: 0.35 });
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -131,6 +136,25 @@ export default function NatureCursor() {
       motionMq.removeEventListener('change', sync);
     };
   }, []);
+
+  // Lightweight mobile touch ripple feedback when mouse cursor is unavailable
+  useEffect(() => {
+    if (typeof window === 'undefined' || enabled) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const handleTouch = (e) => {
+      const t = e.touches?.[0];
+      if (!t) return;
+      const id = moteIdRef.current++;
+      setRipples((prev) => [...prev.slice(-3), { id, x: t.clientX, y: t.clientY }]);
+      window.setTimeout(() => {
+        setRipples((prev) => prev.filter((r) => r.id !== id));
+      }, 520);
+    };
+
+    window.addEventListener('touchstart', handleTouch, { passive: true });
+    return () => window.removeEventListener('touchstart', handleTouch);
+  }, [enabled]);
 
   useEffect(() => {
     if (!enabled) {
@@ -167,8 +191,16 @@ export default function NatureCursor() {
     };
 
     const handleMove = (e) => {
+      const dx = e.clientX - lastXRef.current;
+      lastXRef.current = e.clientX;
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
+
+      // Rotate slightly while sweeping cursor left/right
+      rawMoveTilt.set(Math.max(-18, Math.min(18, dx * 0.9)));
+      if (tiltTimerRef.current) window.clearTimeout(tiltTimerRef.current);
+      tiltTimerRef.current = window.setTimeout(() => rawMoveTilt.set(0), 110);
+
       if (!visibleRef.current) {
         visibleRef.current = true;
         setIsVisible(true);
@@ -221,6 +253,7 @@ export default function NatureCursor() {
     document.addEventListener('mouseleave', handleLeave);
 
     return () => {
+      if (tiltTimerRef.current) window.clearTimeout(tiltTimerRef.current);
       document.body.classList.remove('custom-cursor-enabled');
       window.removeEventListener('mousemove', handleMove);
       document.removeEventListener('mouseover', handleOver);
@@ -228,9 +261,28 @@ export default function NatureCursor() {
       window.removeEventListener('mouseup', handleUp);
       document.removeEventListener('mouseleave', handleLeave);
     };
-  }, [enabled, cursorX, cursorY]);
+  }, [enabled, cursorX, cursorY, rawMoveTilt]);
 
-  if (!enabled || !isVisible) return null;
+  // Mobile touch feedback ripples
+  if (!enabled) {
+    if (!ripples.length) return null;
+    return (
+      <div className="pointer-events-none fixed inset-0 z-[90] md:hidden" aria-hidden="true">
+        {ripples.map((r) => (
+          <motion.span
+            key={r.id}
+            initial={{ x: r.x, y: r.y, scale: 0.2, opacity: 0.85 }}
+            animate={{ scale: 1.5, opacity: 0 }}
+            transition={{ duration: 0.48, ease: 'easeOut' }}
+            className="fixed top-0 left-0 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#a8ea6e]/75"
+            style={{ boxShadow: '0 0 14px rgba(132, 214, 96, 0.45)' }}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  if (!isVisible) return null;
 
   const isPointer = hoverMode === 'pointer';
   const isCard = hoverMode === 'card';
@@ -306,17 +358,22 @@ export default function NatureCursor() {
         )}
       </motion.div>
 
-      {/* Detailed tropical monstera/fern leaf pointer with slight rotation on hover */}
+      {/* Detailed tropical monstera/fern leaf pointer with live movement tilt + hover rotation */}
       <motion.div
-        style={{ x: cursorX, y: cursorY, transformOrigin: '2px 2px' }}
+        style={{ x: cursorX, y: cursorY, rotate: moveTilt, transformOrigin: '2px 2px' }}
         animate={{
-          scale: isPressed ? 0.84 : isPointer ? 1.12 : 1,
-          rotate: isPointer ? -12 : isCard ? -4 : 0,
+          scale: isPressed ? 0.84 : isPointer ? 1.14 : 1,
         }}
-        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 left-0 -translate-x-[2px] -translate-y-[2px]"
       >
-        <MonsteraLeafPointer isPointer={isPointer} isCard={isCard} />
+        <motion.div
+          animate={{ rotate: isPointer ? -12 : isCard ? -4 : 0 }}
+          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: '2px 2px' }}
+        >
+          <MonsteraLeafPointer isPointer={isPointer} isCard={isCard} />
+        </motion.div>
       </motion.div>
     </div>
   );

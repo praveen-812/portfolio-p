@@ -4,198 +4,221 @@ import { ArrowDown } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 /**
- * Clearly visible, natural jungle-themed crown perched above the "P" in "Praveen G".
- * Features 5 detailed green leaf blades, curling vine tendrils, dewdrop jewels,
- * soft natural green glow, and gentle floating animation.
+ * Clearly visible, detailed tropical jungle crown perched above "P" in "Praveen G".
+ * Uses 5 layered leaf blades, tiny curling vines, emerald highlights, dewdrop gems,
+ * and gentle floating animation.
  */
 function JungleCrown() {
   return (
     <svg
-      viewBox="0 0 88 58"
+      viewBox="0 0 92 60"
       fill="none"
       aria-hidden="true"
-      className="crown-float pointer-events-none absolute -top-[0.6em] -left-[0.14em] h-[0.68em] w-[1.06em] -rotate-[10deg]"
+      className="crown-float pointer-events-none absolute -top-[0.68em] -left-[0.16em] h-[0.76em] w-[1.18em] -rotate-[10deg]"
       style={{
         filter:
-          'drop-shadow(0 0 10px rgba(108, 196, 98, 0.55)) drop-shadow(0 3px 8px rgba(3, 10, 6, 0.85))',
+          'drop-shadow(0 0 12px rgba(102, 206, 102, 0.65)) drop-shadow(0 4px 10px rgba(3, 10, 6, 0.88))',
       }}
     >
       <defs>
-        <linearGradient id="jc-leaf-dark" x1="12" y1="50" x2="72" y2="8" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#125533" />
-          <stop offset="52%" stopColor="#3c8a42" />
-          <stop offset="100%" stopColor="#9cd360" />
+        <linearGradient id="jc-leaf-dark" x1="12" y1="52" x2="74" y2="8" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0f4f2f" />
+          <stop offset="50%" stopColor="#388a42" />
+          <stop offset="100%" stopColor="#a0db64" />
         </linearGradient>
-        <linearGradient id="jc-leaf-bright" x1="28" y1="44" x2="60" y2="4" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#1f6f3e" />
-          <stop offset="60%" stopColor="#84c452" />
-          <stop offset="100%" stopColor="#e8f3a5" />
+        <linearGradient id="jc-leaf-bright" x1="28" y1="46" x2="64" y2="4" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1b6b3a" />
+          <stop offset="58%" stopColor="#86cc54" />
+          <stop offset="100%" stopColor="#eef8ad" />
         </linearGradient>
-        <linearGradient id="jc-vine-band" x1="12" y1="48" x2="76" y2="48" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#16472c" />
-          <stop offset="50%" stopColor="#699f44" />
-          <stop offset="100%" stopColor="#16472c" />
+        <linearGradient id="jc-vine-band" x1="12" y1="50" x2="80" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#144329" />
+          <stop offset="50%" stopColor="#6ea847" />
+          <stop offset="100%" stopColor="#144329" />
         </linearGradient>
       </defs>
 
-      {/* Outer tiny curling vine tendrils */}
-      <path d="M15 44C7 42 5 35 10 31" stroke="#7bc156" strokeWidth="2.1" strokeLinecap="round" />
-      <path d="M73 44C81 42 83 35 78 31" stroke="#7bc156" strokeWidth="2.1" strokeLinecap="round" />
-      <circle cx="10" cy="30" r="1.9" fill="#c6ef94" />
-      <circle cx="78" cy="30" r="1.9" fill="#c6ef94" />
+      {/* Outer curling vine tendrils with tiny buds */}
+      <path d="M14 45C6 43 4 36 9 31" stroke="#82ca5a" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M78 45C86 43 88 36 83 31" stroke="#82ca5a" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="9" cy="30" r="2.2" fill="#cef49b" />
+      <circle cx="83" cy="30" r="2.2" fill="#cef49b" />
 
       {/* Center tall royal leaf spire */}
       <path
-        d="M44 4C37 16 33 29 35 44H53C55 29 51 16 44 4Z"
+        d="M46 3C38 16 34 30 36 46H56C58 30 54 16 46 3Z"
         fill="url(#jc-leaf-bright)"
-        stroke="#0b2416"
-        strokeWidth="1.4"
+        stroke="#092114"
+        strokeWidth="1.5"
         strokeLinejoin="round"
       />
-      <path d="M44 8V42" stroke="#f0f7c2" strokeOpacity="0.72" strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M44 20L38 15M44 27L50 22M44 34L38 30" stroke="#e2f2b0" strokeOpacity="0.45" strokeWidth="0.9" strokeLinecap="round" />
+      <path d="M46 7V44" stroke="#f3f9c8" strokeOpacity="0.78" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M46 20L39 14M46 27L53 21M46 35L39 30" stroke="#e4f5b2" strokeOpacity="0.52" strokeWidth="0.95" strokeLinecap="round" />
 
       {/* Left-mid pointed leaf blade */}
       <path
-        d="M25 13C23 24 26 35 33 43L40 39C37 28 32 19 25 13Z"
+        d="M26 13C24 25 27 36 34 45L42 40C39 29 33 19 26 13Z"
         fill="url(#jc-leaf-dark)"
-        stroke="#0b2416"
-        strokeWidth="1.3"
+        stroke="#092114"
+        strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <path d="M26 16C30 24 33 32 36 40" stroke="#cfe99c" strokeOpacity="0.58" strokeWidth="1" strokeLinecap="round" />
+      <path d="M27 16C31 25 35 33 38 41" stroke="#d5f0a2" strokeOpacity="0.62" strokeWidth="1" strokeLinecap="round" />
 
       {/* Right-mid pointed leaf blade */}
       <path
-        d="M63 13C65 24 62 35 55 43L48 39C51 28 56 19 63 13Z"
+        d="M66 13C68 25 65 36 58 45L50 40C53 29 59 19 66 13Z"
         fill="url(#jc-leaf-dark)"
-        stroke="#0b2416"
-        strokeWidth="1.3"
+        stroke="#092114"
+        strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <path d="M62 16C58 24 55 32 52 40" stroke="#cfe99c" strokeOpacity="0.58" strokeWidth="1" strokeLinecap="round" />
+      <path d="M65 16C61 25 57 33 54 41" stroke="#d5f0a2" strokeOpacity="0.62" strokeWidth="1" strokeLinecap="round" />
 
       {/* Far-left small leaf tip */}
       <path
-        d="M11 24C12 33 17 40 24 44L29 40C25 32 19 26 11 24Z"
+        d="M11 25C12 34 17 41 25 45L30 41C26 33 19 27 11 25Z"
         fill="url(#jc-leaf-dark)"
-        stroke="#0b2416"
-        strokeWidth="1.2"
+        stroke="#092114"
+        strokeWidth="1.25"
         strokeLinejoin="round"
       />
 
       {/* Far-right small leaf tip */}
       <path
-        d="M77 24C76 33 71 40 64 44L59 40C63 32 69 26 77 24Z"
+        d="M81 25C80 34 75 41 67 45L62 41C66 33 73 27 81 25Z"
         fill="url(#jc-leaf-dark)"
-        stroke="#0b2416"
-        strokeWidth="1.2"
+        stroke="#092114"
+        strokeWidth="1.25"
         strokeLinejoin="round"
       />
 
       {/* Braided natural vine crown band */}
       <path
-        d="M14 43C26 47.5 62 47.5 74 43L71 50C59 53.8 29 53.8 17 50L14 43Z"
+        d="M13 44C26 49 66 49 79 44L76 52C63 56 29 56 16 52L13 44Z"
         fill="url(#jc-vine-band)"
-        stroke="#0b2416"
-        strokeWidth="1.4"
+        stroke="#092114"
+        strokeWidth="1.5"
         strokeLinejoin="round"
       />
       <path
-        d="M21 47C33 49.6 55 49.6 67 47"
-        stroke="#e8cb88"
-        strokeOpacity="0.72"
-        strokeWidth="1.2"
+        d="M21 48.5C34 51.5 58 51.5 71 48.5"
+        stroke="#eed28e"
+        strokeOpacity="0.78"
+        strokeWidth="1.3"
         strokeLinecap="round"
       />
 
-      {/* Tiny sunlit dewdrop emerald/gold gems */}
-      <circle cx="44" cy="24" r="3" fill="#f5e3a4" stroke="#134227" strokeWidth="1" />
-      <circle cx="30" cy="30" r="1.9" fill="#d9f5a8" />
-      <circle cx="58" cy="30" r="1.9" fill="#d9f5a8" />
-      <circle cx="44" cy="48.5" r="2.2" fill="#e8cb88" stroke="#103620" strokeWidth="0.8" />
+      {/* Sunlit dewdrop emerald/gold jewels */}
+      <circle cx="46" cy="24" r="3.2" fill="#f7e7aa" stroke="#134227" strokeWidth="1" />
+      <circle cx="31" cy="31" r="2.1" fill="#d9f7aa" />
+      <circle cx="61" cy="31" r="2.1" fill="#d9f7aa" />
+      <circle cx="46" cy="50" r="2.4" fill="#e8cb88" stroke="#103620" strokeWidth="0.9" />
     </svg>
   );
 }
 
 /**
- * Small crisp botanical SVG leaf sprite for surrounding the portrait frame.
+ * Tiny slender curved tropical branch & fern frond framing the Hero portrait sanctuary.
  */
-function SmallLeaf({ variant = 0, className = '', style }) {
+function FernFrond({ className = '', flip = false }) {
+  return (
+    <svg
+      viewBox="0 0 64 110"
+      fill="none"
+      aria-hidden="true"
+      className={`${className} ${flip ? '-scale-x-100' : ''}`}
+    >
+      <defs>
+        <linearGradient id="hfern-g" x1="10" y1="108" x2="54" y2="6" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#124729" />
+          <stop offset="55%" stopColor="#3e843f" />
+          <stop offset="100%" stopColor="#94cc5e" />
+        </linearGradient>
+      </defs>
+      {/* Curved central stem */}
+      <path
+        d="M32 106C28 74 28 42 36 6"
+        stroke="#528238"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      {/* Paired small delicate fern leaflets */}
+      {[
+        { y: 90, w: 18 },
+        { y: 76, w: 22 },
+        { y: 62, w: 21 },
+        { y: 48, w: 18 },
+        { y: 34, w: 14 },
+        { y: 22, w: 10 },
+      ].map((pair, idx) => (
+        <g key={idx}>
+          <path
+            d={`M31 ${pair.y}C${31 - pair.w} ${pair.y - 4} ${31 - pair.w * 1.15} ${pair.y - 12} ${31 - pair.w * 0.45} ${pair.y - 12}C${31 - pair.w * 0.1} ${pair.y - 8} 31 ${pair.y - 4} 31 ${pair.y}Z`}
+            fill="url(#hfern-g)"
+            fillOpacity="0.92"
+          />
+          <path
+            d={`M31 ${pair.y - 2}C${31 + pair.w} ${pair.y - 6} ${31 + pair.w * 1.15} ${pair.y - 14} ${31 + pair.w * 0.45} ${pair.y - 14}C${31 + pair.w * 0.1} ${pair.y - 10} 31 ${pair.y - 6} 31 ${pair.y - 2}Z`}
+            fill="url(#hfern-g)"
+            fillOpacity="0.88"
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * Small crisp botanical leaf accents tucked around the sculpted jungle frame.
+ */
+function TropicalLeafAccent({ variant = 0, className = '' }) {
   const fills = [
-    ['#155b38', '#4e8d44', '#9bc25f'],
-    ['#104328', '#337542', '#7da850'],
-    ['#22522d', '#628a3d', '#c6d687'],
+    ['#145b36', '#468a42', '#9cd160'],
+    ['#0f4226', '#2f723e', '#76a84c'],
+    ['#1f532c', '#618f3d', '#c9de89'],
   ];
   const [c0, c1, c2] = fills[variant % fills.length];
-  const gradId = `hero-sl-${variant}`;
+  const gradId = `hero-tl-${variant}`;
 
   return (
-    <svg viewBox="0 0 36 52" fill="none" className={className} style={style} aria-hidden="true">
+    <svg viewBox="0 0 40 56" fill="none" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id={gradId} x1="6" y1="48" x2="30" y2="4" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradId} x1="6" y1="52" x2="34" y2="4" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor={c0} />
           <stop offset="55%" stopColor={c1} />
           <stop offset="100%" stopColor={c2} />
         </linearGradient>
       </defs>
       <path
-        d="M18 2C7 13 3 27 8 40C11 46 15 49 18 50C21 49 25 46 28 40C33 27 29 13 18 2Z"
+        d="M20 2C7 14 2 30 8 44C12 50 16 53 20 54C24 53 28 50 32 44C38 30 33 14 20 2Z"
         fill={`url(#${gradId})`}
-        stroke="#0a2115"
-        strokeOpacity="0.45"
-        strokeWidth="0.9"
+        stroke="#081e12"
+        strokeOpacity="0.52"
+        strokeWidth="1"
       />
+      <path d="M20 5V51" stroke="#e4eeb6" strokeOpacity="0.5" strokeWidth="1" strokeLinecap="round" />
       <path
-        d="M18 5V48"
-        stroke="#e6eab8"
-        strokeOpacity="0.48"
-        strokeWidth="0.9"
-        strokeLinecap="round"
-      />
-      <path
-        d="M18 18L11 13M18 26L25 20M18 33L11 28M18 39L24 34"
-        stroke="#dce8b5"
-        strokeOpacity="0.28"
-        strokeWidth="0.7"
+        d="M20 19L12 13M20 28L28 21M20 37L12 31M20 44L27 38"
+        stroke="#dcf0b4"
+        strokeOpacity="0.32"
+        strokeWidth="0.75"
         strokeLinecap="round"
       />
     </svg>
   );
 }
 
-// Curated small, elegant leaves ringing the portrait frame (most tiny & delicate)
-const SURROUND_LEAVES = [
-  // Top-left cluster
-  { id: 'tl-1', className: '-top-2 left-1 w-6 sm:w-7', rot: -42, variant: 0, side: 'l', delay: '0s' },
-  { id: 'tl-2', className: 'top-3 -left-2.5 w-4 sm:w-5', rot: -74, variant: 1, side: 'l', delay: '0.7s' },
-  // Left edge
-  { id: 'l-1', className: 'top-[40%] -left-3.5 w-5 sm:w-6', rot: -96, variant: 2, side: 'l', delay: '1.2s' },
-  // Bottom-left cluster
-  { id: 'bl-1', className: 'bottom-2 -left-2 w-6 sm:w-7', rot: -132, variant: 0, side: 'l', delay: '0.4s' },
-  { id: 'bl-2', className: '-bottom-2.5 left-5 w-4 sm:w-5', rot: -158, variant: 1, side: 'l', delay: '1.8s' },
-  // Top-right cluster
-  { id: 'tr-1', className: '-top-2 right-1 w-6 sm:w-7', rot: 42, variant: 1, side: 'r', delay: '0.3s' },
-  { id: 'tr-2', className: 'top-3.5 -right-2.5 w-4 sm:w-5', rot: 74, variant: 2, side: 'r', delay: '1.1s' },
-  // Right edge
-  { id: 'r-1', className: 'top-[42%] -right-3.5 w-5 sm:w-6', rot: 98, variant: 0, side: 'r', delay: '1.5s' },
-  // Bottom-right cluster
-  { id: 'br-1', className: 'bottom-2 -right-2 w-6 sm:w-7', rot: 132, variant: 2, side: 'r', delay: '0.9s' },
-  { id: 'br-2', className: '-bottom-2.5 right-5 w-4 sm:w-5', rot: 158, variant: 0, side: 'r', delay: '2s' },
-];
-
-// Sparkle vectors bursting outward gently around the leaf ring
+// Sparkle bursts radiating around the organic jungle photo composition
 const SPARKLE_POSITIONS = [
-  { x: '8%', y: '14%', dx: -22, dy: -20, size: 7, color: '#f3dc9a' },
-  { x: '88%', y: '12%', dx: 24, dy: -18, size: 6, color: '#d7efaa' },
-  { x: '-2%', y: '48%', dx: -28, dy: -4, size: 5.5, color: '#e8cb88' },
-  { x: '102%', y: '46%', dx: 26, dy: -6, size: 6.5, color: '#f3dc9a' },
-  { x: '12%', y: '86%', dx: -20, dy: 20, size: 6, color: '#c4e692' },
-  { x: '88%', y: '88%', dx: 20, dy: 20, size: 7, color: '#f3dc9a' },
-  { x: '50%', y: '0%', dx: 2, dy: -24, size: 5, color: '#d7efaa' },
-  { x: '50%', y: '100%', dx: -4, dy: 22, size: 5, color: '#e8cb88' },
-  { x: '26%', y: '6%', dx: -14, dy: -22, size: 4.5, color: '#f3dc9a' },
-  { x: '76%', y: '94%', dx: 12, dy: 24, size: 4.5, color: '#c4e692' },
+  { x: '6%', y: '16%', dx: -24, dy: -22, size: 7, color: '#f3dc9a' },
+  { x: '94%', y: '12%', dx: 26, dy: -20, size: 6.5, color: '#b9f084' },
+  { x: '-4%', y: '48%', dx: -30, dy: -6, size: 6, color: '#d7f7a8' },
+  { x: '104%', y: '46%', dx: 28, dy: -8, size: 6.5, color: '#f3dc9a' },
+  { x: '12%', y: '88%', dx: -20, dy: 22, size: 6, color: '#9ee670' },
+  { x: '88%', y: '86%', dx: 22, dy: 22, size: 7, color: '#f3dc9a' },
+  { x: '48%', y: '-2%', dx: 0, dy: -26, size: 5.5, color: '#b9f084' },
+  { x: '52%', y: '102%', dx: -2, dy: 24, size: 5.5, color: '#e8cb88' },
 ];
 
 export default function Hero() {
@@ -214,7 +237,7 @@ export default function Hero() {
     timerRef.current = window.setTimeout(() => {
       setIsRustling(false);
       cooldownRef.current = false;
-    }, 820);
+    }, 840);
   }, []);
 
   const scrollToBasecamp = () => {
@@ -224,7 +247,6 @@ export default function Hero() {
     }
   };
 
-  // Split "Praveen G" so the tiny jungle crown perches precisely over "P"
   const firstLetter = PROFILE.name.charAt(0);
   const restOfName = PROFILE.name.slice(1);
 
@@ -239,7 +261,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 66% 54% at 50% 48%, rgba(7, 20, 13, 0.62) 0%, rgba(7, 20, 13, 0.28) 55%, transparent 100%)',
+            'radial-gradient(ellipse 68% 56% at 50% 48%, rgba(7, 20, 13, 0.62) 0%, rgba(7, 20, 13, 0.28) 55%, transparent 100%)',
         }}
       />
 
@@ -250,12 +272,12 @@ export default function Hero() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 mx-auto flex max-w-4xl flex-col items-center"
       >
-        {/* Compact Personal Photo Framed with Delicate Jungle Leaves & Natural Glow */}
+        {/* NEW Premium Sculpted Jungle Sanctuary Composition around Personal Photo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mb-5 sm:mb-7"
+          className="relative mb-6 sm:mb-7"
         >
           <button
             type="button"
@@ -265,25 +287,69 @@ export default function Hero() {
             onFocus={triggerLeafMagic}
             aria-label={`${PROFILE.name} portrait — hover or tap leaves for sparkle effect`}
             data-cursor="card"
-            className="group relative flex h-28 w-28 cursor-pointer items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8cb88]/70 sm:h-32 sm:w-32 md:h-36 md:w-36 lg:h-40 lg:w-40"
+            className="group relative flex h-32 w-32 cursor-pointer items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a8ea6e]/75 sm:h-36 sm:w-36 md:h-40 md:w-40 lg:h-44 lg:w-44"
           >
-            {/* Lightweight natural emerald-and-sunlight aura (radial gradient, no heavy blur) */}
+            {/* Layered deep emerald rainforest lighting backdrop (replaces ordinary circular glow) */}
             <span
               aria-hidden="true"
-              className="hero-aura pointer-events-none absolute -inset-6 rounded-full sm:-inset-8"
+              className="hero-aura pointer-events-none absolute -inset-10 rounded-[46%_54%_52%_48%/48%_44%_56%_52%] sm:-inset-12"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(214, 168, 79, 0.28) 0%, rgba(92, 152, 74, 0.24) 38%, rgba(23, 107, 69, 0.12) 60%, transparent 74%)',
+                  'radial-gradient(ellipse 68% 62% at 50% 42%, rgba(92, 186, 94, 0.32) 0%, rgba(28, 96, 56, 0.3) 40%, rgba(214, 168, 79, 0.14) 60%, transparent 78%)',
               }}
             />
 
-            {/* Real photographic delicate trailing vine sprigs flanking sides */}
+            {/* Organic carved mossy-stone sanctuary backplate behind photo (no plain circle!) */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-[2.6rem_1.2rem_2.6rem_1.2rem] border border-[#7bb556]/35 shadow-[0_22px_44px_-12px_rgba(2,10,5,0.92),inset_0_1px_0_rgba(218,244,174,0.22)] transition-all duration-500 group-hover:scale-[1.03] group-hover:rotate-[1.5deg] group-hover:border-[#b4e878]/55 sm:-inset-3.5"
+              style={{
+                backgroundImage:
+                  'linear-gradient(155deg, rgba(22, 66, 38, 0.88) 0%, rgba(10, 30, 18, 0.94) 55%, rgba(6, 20, 12, 0.98) 100%), url(/images/jungle/stone-moss-texture.webp)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundBlendMode: 'overlay',
+              }}
+            />
+
+            {/* Curved small natural wooden branch twigs arching underneath & top */}
+            <svg
+              viewBox="0 0 220 220"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 z-0 h-[calc(100%+3rem)] w-[calc(100%+3rem)] opacity-90 drop-shadow-[0_6px_10px_rgba(2,9,5,0.8)]"
+            >
+              <path
+                d="M28 168C58 202 154 208 192 156"
+                stroke="#5b4128"
+                strokeWidth="5.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M34 166C66 196 148 202 186 156"
+                stroke="#85633e"
+                strokeWidth="1.6"
+                strokeOpacity="0.65"
+                strokeLinecap="round"
+              />
+              <path
+                d="M24 68C48 22 142 12 188 46"
+                stroke="#4f3923"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              {/* Tiny sprouting emerald buds along top branch */}
+              <path d="M74 28C70 19 75 13 82 17C83 24 79 28 74 28Z" fill="#6fb04b" />
+              <path d="M138 24C144 16 152 17 152 24C148 28 142 28 138 24Z" fill="#88c456" />
+            </svg>
+
+            {/* Real photographic trailing jungle vine sprigs draping softly down outside */}
             <img
               src="/images/jungle/sprig-left.webp"
               alt=""
               aria-hidden="true"
               decoding="async"
-              className={`pointer-events-none absolute -top-2 -left-5 z-0 h-[82%] w-auto select-none object-contain opacity-85 transition-transform duration-500 sm:-left-7 ${
+              className={`pointer-events-none absolute -top-5 -left-8 z-0 h-[92%] w-auto select-none object-contain opacity-92 drop-shadow-[0_8px_14px_rgba(2,9,5,0.75)] transition-transform duration-500 sm:-left-10 ${
                 isRustling ? 'hero-leaf-rustle-l' : ''
               }`}
             />
@@ -292,62 +358,73 @@ export default function Hero() {
               alt=""
               aria-hidden="true"
               decoding="async"
-              className={`pointer-events-none absolute -top-2 -right-5 z-0 h-[80%] w-auto select-none object-contain opacity-85 transition-transform duration-500 sm:-right-7 ${
+              className={`pointer-events-none absolute -top-4 -right-8 z-0 h-[88%] w-auto select-none object-contain opacity-92 drop-shadow-[0_8px_14px_rgba(2,9,5,0.75)] transition-transform duration-500 sm:-right-10 ${
                 isRustling ? 'hero-leaf-rustle-r' : ''
               }`}
             />
 
-            {/* Delicate small jungle leaves ringing the circular portrait */}
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
-              {SURROUND_LEAVES.map((leaf) => (
-                <span
-                  key={leaf.id}
-                  className={`absolute ${leaf.className} origin-bottom transition-transform duration-300`}
-                  style={{ '--lr': `${leaf.rot}deg`, transform: `rotate(${leaf.rot}deg)` }}
-                >
-                  <span
-                    className={`block ${
-                      isRustling
-                        ? leaf.side === 'l'
-                          ? 'hero-leaf-rustle-l'
-                          : 'hero-leaf-rustle-r'
-                        : 'hero-leaf-idle'
-                    }`}
-                    style={{
-                      '--lr': '0deg',
-                      animationDelay: isRustling ? '0s' : leaf.delay,
-                    }}
-                  >
-                    <SmallLeaf
-                      variant={leaf.variant}
-                      className="h-auto w-full drop-shadow-[0_2px_5px_rgba(3,10,6,0.72)]"
-                    />
-                  </span>
-                </span>
-              ))}
-            </span>
-
-            {/* Thin golden-emerald botanical border ring */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-[3px] z-10 rounded-full transition-all duration-500 group-hover:scale-[1.03]"
-              style={{
-                background:
-                  'conic-gradient(from 210deg, rgba(232,203,136,0.75), rgba(139,175,85,0.65), rgba(23,107,69,0.55), rgba(214,168,79,0.7), rgba(232,203,136,0.75))',
-              }}
+            {/* Delicate small layered fern fronds flanking bottom-left & upper-right */}
+            <FernFrond
+              className={`pointer-events-none absolute -bottom-5 -left-7 z-20 h-16 w-auto drop-shadow-[0_4px_8px_rgba(2,9,5,0.75)] sm:-left-8 sm:h-20 ${
+                isRustling ? 'hero-leaf-rustle-l' : 'hero-leaf-idle'
+              }`}
+            />
+            <FernFrond
+              flip
+              className={`pointer-events-none absolute -top-5 -right-6 z-20 h-14 w-auto rotate-[28deg] drop-shadow-[0_4px_8px_rgba(2,9,5,0.75)] sm:-right-7 sm:h-16 ${
+                isRustling ? 'hero-leaf-rustle-r' : 'hero-leaf-idle'
+              }`}
             />
 
-            {/* Actual Personal Photo (1:1 aspect ratio, zero distortion) */}
-            <span className="relative z-10 block h-full w-full overflow-hidden rounded-full border-2 border-[#08160f] bg-[#0b1f15] shadow-[0_12px_30px_-10px_rgba(2,9,5,0.92)]">
-              <img
-                src={PROFILE.profileHeroImage}
-                alt={`${PROFILE.name} — ${PROFILE.role}`}
-                width={420}
-                height={420}
-                fetchPriority="high"
-                decoding="async"
-                className="aspect-square h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-              />
+            {/* Varied small tropical leaf accents nestled tightly at frame corners */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+              <span
+                className={`absolute -top-3 left-2 w-7 -rotate-[38deg] ${
+                  isRustling ? 'hero-leaf-rustle-l' : 'hero-leaf-idle'
+                }`}
+                style={{ '--lr': '-38deg' }}
+              >
+                <TropicalLeafAccent variant={0} className="h-auto w-full drop-shadow-[0_3px_6px_rgba(2,9,5,0.78)]" />
+              </span>
+              <span
+                className={`absolute top-1 -left-4 w-5 -rotate-[74deg] ${
+                  isRustling ? 'hero-leaf-rustle-l' : 'hero-leaf-idle'
+                }`}
+                style={{ '--lr': '-74deg', animationDelay: '0.6s' }}
+              >
+                <TropicalLeafAccent variant={2} className="h-auto w-full drop-shadow-[0_3px_6px_rgba(2,9,5,0.78)]" />
+              </span>
+              <span
+                className={`absolute -right-3 bottom-1 w-7 rotate-[134deg] ${
+                  isRustling ? 'hero-leaf-rustle-r' : 'hero-leaf-idle'
+                }`}
+                style={{ '--lr': '134deg', animationDelay: '1.1s' }}
+              >
+                <TropicalLeafAccent variant={1} className="h-auto w-full drop-shadow-[0_3px_6px_rgba(2,9,5,0.78)]" />
+              </span>
+              <span
+                className={`absolute right-4 -bottom-3.5 w-5 rotate-[160deg] ${
+                  isRustling ? 'hero-leaf-rustle-r' : 'hero-leaf-idle'
+                }`}
+                style={{ '--lr': '160deg', animationDelay: '1.7s' }}
+              >
+                <TropicalLeafAccent variant={2} className="h-auto w-full drop-shadow-[0_3px_6px_rgba(2,9,5,0.78)]" />
+              </span>
+            </span>
+
+            {/* Organic Leaf-Cutout Shaped Portrait Frame (replaces basic circle!) */}
+            <span className="relative z-10 block h-full w-full overflow-hidden rounded-[2.2rem_0.95rem_2.2rem_0.95rem] border-[2.5px] border-[#8ec85c]/65 bg-[#08160f] p-[3px] shadow-[0_18px_36px_-10px_rgba(2,9,5,0.95),0_0_24px_-6px_rgba(116,196,92,0.4)] transition-all duration-500 group-hover:border-[#e8cb88]/85 group-hover:shadow-[0_22px_42px_-10px_rgba(2,9,5,0.96),0_0_30px_-4px_rgba(138,218,98,0.52)]">
+              <span className="block h-full w-full overflow-hidden rounded-[1.95rem_0.75rem_1.95rem_0.75rem] bg-[#0b1f15]">
+                <img
+                  src={PROFILE.profileHeroImage}
+                  alt={`${PROFILE.name} — ${PROFILE.role}`}
+                  width={420}
+                  height={420}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-square h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                />
+              </span>
             </span>
 
             {/* Golden-Emerald Leaf Sparkle Burst on Hover / Touch */}
@@ -366,7 +443,7 @@ export default function Hero() {
                       '--sx': `${sp.dx}px`,
                       '--sy': `${sp.dy}px`,
                       animationDelay: `${i * 0.03}s`,
-                      filter: `drop-shadow(0 0 4px ${sp.color})`,
+                      filter: `drop-shadow(0 0 5px ${sp.color})`,
                     }}
                   >
                     <path
@@ -395,7 +472,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Monumental Editorial Serif Name with Clearly Visible Glowing Jungle Crown Above "P" */}
-        <h1 className="font-display pt-[0.42em] text-[2.75rem] leading-[1.08] font-semibold tracking-[-0.02em] text-[#f2efe6] drop-shadow-[0_6px_24px_rgba(3,10,6,0.78)] sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+        <h1 className="font-display pt-[0.52em] text-[2.75rem] leading-[1.08] font-semibold tracking-[-0.02em] text-[#f2efe6] drop-shadow-[0_6px_24px_rgba(3,10,6,0.78)] sm:text-6xl md:text-7xl lg:text-[5.25rem]">
           <span className="relative inline-block">
             <JungleCrown />
             <span className="text-gold-gradient">{firstLetter}</span>
@@ -430,8 +507,8 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ y: -2, scale: 1.02 }}
-          whileTap={{ scale: 0.97 }}
+          whileHover={{ y: -2, scale: 1.03 }}
+          whileTap={{ scale: 0.96 }}
           data-cursor="pointer"
           className="jungle-btn-primary group mt-7 inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-medium tracking-wide sm:mt-8 sm:px-8 sm:py-3.5"
         >
