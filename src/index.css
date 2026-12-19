@@ -78,13 +78,13 @@
   color: transparent;
 }
 
-/* Deep smoky canopy glass surface */
+/* Deep smoky canopy glass surface (tuned blur for smooth 60fps scrolling) */
 .jungle-glass {
-  background: linear-gradient(155deg, rgba(16, 42, 29, 0.74) 0%, rgba(11, 27, 19, 0.72) 60%, rgba(8, 22, 15, 0.78) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(155deg, rgba(16, 42, 29, 0.8) 0%, rgba(11, 27, 19, 0.78) 60%, rgba(8, 22, 15, 0.84) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(214, 168, 79, 0.16);
-  box-shadow: 0 18px 46px -22px rgba(4, 10, 7, 0.85), inset 0 1px 0 rgba(242, 239, 230, 0.05);
+  box-shadow: 0 14px 34px -20px rgba(4, 10, 7, 0.82), inset 0 1px 0 rgba(242, 239, 230, 0.05);
 }
 
 .jungle-glass-hover {
@@ -107,29 +107,29 @@
 /* Natural dark slate-moss stone surface for trail stages & organic cards */
 .jungle-stone {
   position: relative;
-  background-color: rgba(14, 30, 21, 0.82);
+  background-color: rgba(14, 30, 21, 0.86);
   background-image:
-    linear-gradient(160deg, rgba(35, 58, 41, 0.36) 0%, rgba(11, 25, 18, 0.78) 55%, rgba(8, 19, 13, 0.92) 100%),
+    linear-gradient(160deg, rgba(35, 58, 41, 0.36) 0%, rgba(11, 25, 18, 0.8) 55%, rgba(8, 19, 13, 0.92) 100%),
     radial-gradient(circle at 18% 12%, rgba(139, 175, 85, 0.14), transparent 46%),
     radial-gradient(circle at 86% 90%, rgba(101, 74, 50, 0.16), transparent 50%),
-    url('/images/jungle/stone-moss-texture.png');
+    url('/images/jungle/stone-moss-texture.webp');
   background-size: cover, cover, cover, cover;
   background-position: center;
   background-blend-mode: normal, screen, normal, soft-light;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(139, 175, 85, 0.22);
   box-shadow:
-    0 20px 44px -20px rgba(3, 10, 6, 0.88),
+    0 16px 36px -20px rgba(3, 10, 6, 0.84),
     inset 0 1px 0 rgba(242, 239, 230, 0.08),
     inset 0 -1px 0 rgba(4, 11, 7, 0.55);
 }
 
 /* Compatibility alias while remaining strictly nature-luxury (no neon) */
 .glass-card {
-  background: linear-gradient(155deg, rgba(16, 42, 29, 0.74) 0%, rgba(11, 27, 19, 0.72) 60%, rgba(8, 22, 15, 0.78) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(155deg, rgba(16, 42, 29, 0.8) 0%, rgba(11, 27, 19, 0.78) 60%, rgba(8, 22, 15, 0.84) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(214, 168, 79, 0.16);
 }
 
@@ -283,5 +283,99 @@
   body.custom-cursor-enabled a,
   body.custom-cursor-enabled button {
     cursor: none;
+  }
+}
+
+/* Lighter glass blur on mobile GPUs for silky scrolling */
+@media (max-width: 767px) {
+  .jungle-glass,
+  .jungle-stone,
+  .glass-card,
+  .jungle-btn-secondary {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+/* Hero portrait leaf sparkle & rustle animations */
+@keyframes hero-aura-pulse {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes leaf-rustle-l {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-7deg) scale(1.06); }
+  55% { transform: rotate(5deg) scale(1.03); }
+  80% { transform: rotate(-3deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes leaf-rustle-r {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(7deg) scale(1.06); }
+  55% { transform: rotate(-5deg) scale(1.03); }
+  80% { transform: rotate(3deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes sparkle-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--sx) * 0.45), calc(-50% + var(--sy) * 0.45)) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(0.2);
+  }
+}
+
+@keyframes idle-leaf-breeze {
+  0%, 100% { transform: rotate(var(--lr, 0deg)) translate3d(0, 0, 0); }
+  50% { transform: rotate(calc(var(--lr, 0deg) + 3.5deg)) translate3d(0, -1.5px, 0); }
+}
+
+.hero-aura {
+  animation: hero-aura-pulse 6.5s ease-in-out infinite;
+}
+
+.hero-leaf-idle {
+  animation: idle-leaf-breeze 5.8s ease-in-out infinite;
+}
+
+.hero-leaf-rustle-l {
+  animation: leaf-rustle-l 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-leaf-rustle-r {
+  animation: leaf-rustle-r 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-sparkle {
+  animation: sparkle-burst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mobile tap highlight & smooth touch press feedback */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aura,
+  .hero-leaf-idle,
+  .hero-leaf-rustle-l,
+  .hero-leaf-rustle-r,
+  .hero-sparkle {
+    animation: none !important;
   }
 }

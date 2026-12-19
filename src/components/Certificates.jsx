@@ -36,15 +36,20 @@ export default function Certificates() {
   };
 
   useEffect(() => {
+    if (!activeCert) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
-      if (!activeCert) return;
       if (e.key === 'Escape') closeModal();
       if (e.key === '+' || e.key === '=')
         setZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))));
       if (e.key === '-') setZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))));
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeCert]);
 
   return (
@@ -88,6 +93,8 @@ export default function Certificates() {
                         <img
                           src={cert.image}
                           alt={cert.title}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 flex items-center justify-center bg-[#06120c]/55 opacity-0 backdrop-blur-[2px] transition duration-300 group-hover:opacity-100">

@@ -172,13 +172,13 @@ export default function Basecamp() {
         className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-transparent via-[#08160f]/45 to-transparent"
       />
 
-      {/* Ambient dappled golden canopy warmth */}
+      {/* Ambient dappled golden canopy warmth (radial gradient — zero heavy blur pass) */}
       <div
         aria-hidden="true"
-        className="animate-sunlight-pulse pointer-events-none absolute top-16 left-1/4 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full opacity-50 blur-[110px]"
+        className="animate-sunlight-pulse pointer-events-none absolute top-10 left-1/4 h-[26rem] w-[26rem] -translate-x-1/2 rounded-full opacity-55"
         style={{
           background:
-            'radial-gradient(circle, rgba(214, 168, 79, 0.16) 0%, rgba(139, 175, 85, 0.08) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(214, 168, 79, 0.14) 0%, rgba(139, 175, 85, 0.07) 42%, transparent 72%)',
         }}
       />
 
@@ -224,14 +224,16 @@ export default function Basecamp() {
                 className="pointer-events-none absolute -inset-2.5 rounded-[2.2rem] border border-[#8baf55]/20 bg-[#102a1d]/35 transition-transform duration-500 group-hover:rotate-[1deg] group-hover:border-[#d6a84f]/35"
               />
 
-              {/* Hanging photorealistic vine arch wrapping upper & side edges (graceful fallback if missing) */}
+              {/* Hanging photorealistic vine arch wrapping upper & side edges */}
               {vinesLoaded && (
                 <img
-                  src="/images/jungle/vines-frame.png"
+                  src="/images/jungle/vines-frame.webp"
                   alt=""
                   aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                   onError={() => setVinesLoaded(false)}
-                  className="animate-vine-drift pointer-events-none absolute -top-9 -left-8 z-20 w-[calc(100%+4rem)] max-w-none select-none opacity-95 drop-shadow-[0_12px_20px_rgba(3,10,6,0.72)] sm:-top-11 sm:-left-10 sm:w-[calc(100%+5rem)]"
+                  className="animate-vine-drift pointer-events-none absolute -top-9 -left-8 z-20 w-[calc(100%+4rem)] max-w-none select-none opacity-95 drop-shadow-[0_10px_18px_rgba(3,10,6,0.7)] sm:-top-11 sm:-left-10 sm:w-[calc(100%+5rem)]"
                 />
               )}
 
@@ -254,10 +256,14 @@ export default function Basecamp() {
                   }}
                 />
 
-                <div className="relative aspect-[4/4.6] overflow-hidden rounded-[1.5rem] bg-[#08160f]">
+                <div className="relative aspect-square overflow-hidden rounded-[1.5rem] bg-[#08160f]">
                   <img
                     src={PROFILE.profileImage}
                     alt={`${PROFILE.name} — ${PROFILE.role}`}
+                    loading="lazy"
+                    decoding="async"
+                    width={720}
+                    height={720}
                     className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
 

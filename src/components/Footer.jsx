@@ -87,7 +87,16 @@ export default function Footer() {
             &copy; {CURRENT_YEAR} {PROFILE.name}. All rights reserved.
           </p>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6f7d6c]">
-            Crafted with React • Tailwind CSS • Framer Motion
+            <a
+              href={PROFILE.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-[#e8cb88]"
+            >
+              View Source on GitHub
+            </a>
+            <span className="mx-2">&bull;</span>
+            React &bull; Tailwind CSS &bull; Framer Motion
           </p>
         </div>
       </div>

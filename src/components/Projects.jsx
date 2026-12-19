@@ -31,7 +31,7 @@ const PROJECT_PREVIEW_PALETTE = {
     accentLine: 'from-[#a47c54]/80 via-[#d6a84f]/65 to-[#607d3b]/60',
     tag: 'border-[#a47c54]/35 bg-[#654a32]/28 text-[#e5cfa6]',
   },
-  'futuristic-ui-kit': {
+  'refined-ui-kit': {
     bg: 'from-[#122e22] via-[#0b1c14] to-[#1a1610]',
     accentLine: 'from-[#e8cb88]/75 via-[#8baf55]/65 to-[#176b45]/60',
     tag: 'border-[#d6a84f]/28 bg-[#102a1d]/55 text-[#e8cb88]',
@@ -58,6 +58,15 @@ export default function Projects() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!selectedProject) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [selectedProject]);
 
   const handleLiveLink = (e, url) => {
     if (url.startsWith('#')) {
@@ -135,6 +144,8 @@ export default function Projects() {
                       <img
                         src={project.image}
                         alt={`${project.title} screenshot`}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
                     ) : (

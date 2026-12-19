@@ -10,11 +10,13 @@ export const PROFILE = {
   instagramHandle: '@kili_praveen',
   socials: {
     instagram: 'https://www.instagram.com/kili_praveen/',
-    github: 'https://github.com/',
+    github: 'https://github.com/praveen-812',
     linkedin: 'https://www.linkedin.com/',
     email: 'mailto:praveenmoorthy812@gmail.com',
   },
-  profileImage: '/images/profile.png',
+  repoUrl: 'https://github.com/praveen-812/portfolio-p',
+  profileImage: '/images/profile.webp',
+  profileHeroImage: '/images/profile-hero.webp',
 };
 
 export const TYPED_ROLES = [
@@ -225,7 +227,7 @@ export const PROJECTS = [
     expectedPath: 'public/images/projects/talara.png',
     previewTheme: 'from-[#176b45]/35 via-[#102a1d]/45 to-[#d6a84f]/20',
     liveUrl: '#contact',
-    githubUrl: 'https://github.com/',
+    githubUrl: 'https://github.com/praveen-812',
   },
   {
     id: 'devflow-dashboard',
@@ -246,7 +248,7 @@ export const PROJECTS = [
     expectedPath: 'public/images/projects/devflow.png',
     previewTheme: 'from-[#607d3b]/30 via-[#102a1d]/45 to-[#176b45]/25',
     liveUrl: '#contact',
-    githubUrl: 'https://github.com/',
+    githubUrl: 'https://github.com/praveen-812',
   },
   {
     id: 'campus-inventory-sql',
@@ -267,7 +269,7 @@ export const PROJECTS = [
     expectedPath: 'public/images/projects/inventory.png',
     previewTheme: 'from-[#654a32]/35 via-[#102a1d]/45 to-[#607d3b]/25',
     liveUrl: '#contact',
-    githubUrl: 'https://github.com/',
+    githubUrl: 'https://github.com/praveen-812',
   },
   {
     id: 'refined-ui-kit',
@@ -288,7 +290,7 @@ export const PROJECTS = [
     expectedPath: 'public/images/projects/neonglass.png',
     previewTheme: 'from-[#d6a84f]/22 via-[#102a1d]/45 to-[#654a32]/30',
     liveUrl: '#contact',
-    githubUrl: 'https://github.com/',
+    githubUrl: 'https://github.com/praveen-812',
   },
 ];
 
@@ -302,7 +304,7 @@ export const CERTIFICATES = [
     date: 'November 26, 2026',
     description:
       'Completed and earned a passing grade in foundational front-end web development powered by IBM Developer Skills Network and issued through SLA Institute.',
-    image: '/images/certificates/ibm-certificate.jpeg',
+    image: '/images/certificates/ibm-certificate.webp',
     verifyUrl:
       'https://courses.slainstitute.skillsnetwork.site/certificates/9ee829022adb452e81847a78a1b90c9a',
     accent: 'emerald',
@@ -316,7 +318,7 @@ export const CERTIFICATES = [
     date: 'September 19, 2026',
     description:
       'Certificate of Achievement in Recognition of Excellence in Entrepreneurship — secured Second Place among 25 competing teams for innovation, visionary thinking, and teamwork.',
-    image: '/images/certificates/sla-startup-empire.jpeg',
+    image: '/images/certificates/sla-startup-empire.webp',
     verifyUrl: null,
     accent: 'gold',
   },

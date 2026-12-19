@@ -21,7 +21,21 @@ export default function Contact() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      window.location.href = PROFILE.socials.email;
+      const textarea = document.createElement('textarea');
+      textarea.value = PROFILE.email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2200);
+      } catch {
+        window.location.href = PROFILE.socials.email;
+      } finally {
+        document.body.removeChild(textarea);
+      }
     }
   };
 
@@ -36,6 +50,14 @@ export default function Contact() {
       setStatus({
         type: 'error',
         text: 'Please fill in your name, email, and message before sending.',
+      });
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setStatus({
+        type: 'error',
+        text: 'Please enter a valid email address.',
       });
       return;
     }

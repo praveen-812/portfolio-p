@@ -46,6 +46,15 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const handleNavClick = (id) => {
     setMobileOpen(false);
     const el = document.getElementById(id);
@@ -151,7 +160,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d6a84f]/25 bg-[#0b1b13]/70 text-[#f2efe6] transition hover:border-[#d6a84f]/50"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d6a84f]/25 bg-[#0b1b13]/70 text-[#f2efe6] transition hover:border-[#d6a84f]/50 active:scale-95"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -181,7 +190,7 @@ export default function Navbar() {
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`block min-h-[42px] rounded-xl px-3 py-2.5 text-center text-sm font-medium transition ${
+                      className={`block min-h-[42px] rounded-xl px-3 py-2.5 text-center text-sm font-medium transition active:scale-[0.97] ${
                         isActive
                           ? 'border border-[#d6a84f]/42 bg-[#176b45]/30 text-[#f8eed2]'
                           : 'border border-transparent bg-[#f2efe6]/[0.03] text-[#b6c0b2] hover:bg-[#176b45]/18 hover:text-[#f2efe6]'

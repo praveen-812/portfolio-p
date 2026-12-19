@@ -22,9 +22,31 @@
       property="og:description"
       content="Building refined, scalable full-stack web experiences with React, Node.js, Express, MongoDB & MySQL."
     />
-    <meta property="og:image" content="/images/profile.png" />
+    <meta property="og:image" content="/images/profile-og.jpg" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Preload critical hero visual assets for fast LCP -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/jungle/canopy-hero-mobile.webp"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/jungle/canopy-hero-poster.webp"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/profile-hero.webp"
+      fetchpriority="high"
+    />
 
     <!-- Google Fonts: Fraunces, Plus Jakarta Sans & JetBrains Mono (non-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const LEAF_SOURCES = ['/images/jungle/leaf-1.png', '/images/jungle/leaf-2.png'];
+const LEAF_SRC = '/images/jungle/leaf-1.webp';
 
 function createFirefly(width, height, index) {
   const palettes = [
@@ -9,12 +9,11 @@ function createFirefly(width, height, index) {
     { core: '#DCF2AE', glow: 'rgba(199, 232, 139, ' },
   ];
   const palette = palettes[index % palettes.length];
-  // Early-indexed fireflies sit naturally near foliage edges & lower shade pockets
-  const nearEdge = index < 14;
+  const nearEdge = index < 10;
   const x = nearEdge
     ? Math.random() < 0.5
-      ? Math.random() * width * 0.28
-      : width - Math.random() * width * 0.28
+      ? Math.random() * width * 0.25
+      : width - Math.random() * width * 0.25
     : Math.random() * width;
   const y = nearEdge
     ? height * 0.28 + Math.random() * height * 0.68
@@ -23,16 +22,16 @@ function createFirefly(width, height, index) {
   return {
     x,
     y,
-    vx: (Math.random() - 0.5) * 0.22,
-    vy: (Math.random() - 0.5) * 0.16 - 0.03,
-    radius: 1.3 + Math.random() * 2.1,
-    glowRadius: 10 + Math.random() * 14,
+    vx: (Math.random() - 0.5) * 0.2,
+    vy: (Math.random() - 0.5) * 0.14 - 0.03,
+    radius: 1.2 + Math.random() * 1.9,
+    glowRadius: 9 + Math.random() * 12,
     phase: Math.random() * Math.PI * 2,
-    pulseSpeed: 0.009 + Math.random() * 0.015,
+    pulseSpeed: 0.009 + Math.random() * 0.014,
     driftPhase: Math.random() * Math.PI * 2,
-    driftSpeed: 0.006 + Math.random() * 0.01,
+    driftSpeed: 0.006 + Math.random() * 0.009,
     palette,
-    threshold: index < 14 ? 0 : (index - 12) / 34, // scroll threshold where it emerges
+    threshold: index < 10 ? 0 : (index - 8) / 26,
   };
 }
 
@@ -40,58 +39,31 @@ function createPollenMote(width, height) {
   return {
     x: Math.random() * width,
     y: Math.random() * height * 0.85,
-    vx: 0.08 + Math.random() * 0.18,
-    vy: -0.06 - Math.random() * 0.12,
-    radius: 0.7 + Math.random() * 1.4,
+    vx: 0.07 + Math.random() * 0.14,
+    vy: -0.05 - Math.random() * 0.1,
+    radius: 0.7 + Math.random() * 1.2,
     phase: Math.random() * Math.PI * 2,
-    alpha: 0.16 + Math.random() * 0.34,
+    alpha: 0.15 + Math.random() * 0.3,
   };
 }
 
 function createFallingLeaf(width, height, initial = false) {
   return {
     x: Math.random() * width,
-    y: initial ? Math.random() * height : -60 - Math.random() * 160,
-    vy: 0.42 + Math.random() * 0.38,
-    swayAmp: 0.45 + Math.random() * 0.65,
-    swayFreq: 0.012 + Math.random() * 0.014,
+    y: initial ? Math.random() * height : -50 - Math.random() * 140,
+    vy: 0.42 + Math.random() * 0.34,
+    swayAmp: 0.45 + Math.random() * 0.6,
+    swayFreq: 0.012 + Math.random() * 0.012,
     swayPhase: Math.random() * Math.PI * 2,
     rotation: Math.random() * Math.PI * 2,
-    rotSpeed: (Math.random() - 0.5) * 0.016,
+    rotSpeed: (Math.random() - 0.5) * 0.014,
     flipPhase: Math.random() * Math.PI * 2,
-    flipSpeed: 0.016 + Math.random() * 0.02,
-    size: 20 + Math.random() * 18,
-    variant: Math.random() < 0.5 ? 0 : 1,
+    flipSpeed: 0.015 + Math.random() * 0.018,
+    size: 20 + Math.random() * 14,
     breezeVx: 0,
-    alpha: 0.62 + Math.random() * 0.24,
-    delay: initial ? 0 : Math.random() * 260,
+    alpha: 0.58 + Math.random() * 0.22,
+    delay: initial ? 0 : Math.random() * 220,
   };
-}
-
-function drawFallbackLeaf(ctx, size, variant) {
-  ctx.beginPath();
-  ctx.moveTo(0, -size * 0.5);
-  ctx.bezierCurveTo(size * 0.48, -size * 0.25, size * 0.44, size * 0.35, 0, size * 0.52);
-  ctx.bezierCurveTo(-size * 0.44, size * 0.35, -size * 0.48, -size * 0.25, 0, -size * 0.5);
-  ctx.closePath();
-
-  const grad = ctx.createLinearGradient(0, -size * 0.5, 0, size * 0.5);
-  if (variant === 0) {
-    grad.addColorStop(0, '#4f7a38');
-    grad.addColorStop(1, '#1d4026');
-  } else {
-    grad.addColorStop(0, '#8baf55');
-    grad.addColorStop(1, '#4c652f');
-  }
-  ctx.fillStyle = grad;
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.moveTo(0, -size * 0.44);
-  ctx.lineTo(0, size * 0.46);
-  ctx.strokeStyle = 'rgba(214, 168, 79, 0.28)';
-  ctx.lineWidth = 0.8;
-  ctx.stroke();
 }
 
 export default function JungleCanvasFX() {
@@ -100,7 +72,7 @@ export default function JungleCanvasFX() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return undefined;
 
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -108,12 +80,13 @@ export default function JungleCanvasFX() {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const isMobile = width < 768;
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -122,17 +95,17 @@ export default function JungleCanvasFX() {
     };
     resize();
 
-    // Load leaf sprites gracefully
-    const leafImages = LEAF_SOURCES.map((src) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = src;
-      return img;
-    });
+    // Only load falling leaf sprite on desktop/tablet to keep mobile ultra-fast
+    let leafImg = null;
+    if (!isMobile) {
+      leafImg = new Image();
+      leafImg.decoding = 'async';
+      leafImg.src = LEAF_SRC;
+    }
 
-    const fireflyCount = width < 640 ? 28 : 44;
-    const pollenCount = width < 640 ? 14 : 26;
-    const leafCount = width < 640 ? 2 : 3;
+    const fireflyCount = isMobile ? 16 : 30;
+    const pollenCount = isMobile ? 8 : 18;
+    const leafCount = isMobile ? 0 : 2;
 
     const fireflies = Array.from({ length: fireflyCount }, (_, i) =>
       createFirefly(width, height, i)
@@ -145,12 +118,15 @@ export default function JungleCanvasFX() {
     );
 
     const pointer = { x: -9999, y: -9999 };
-    const getScrollProgress = () => {
+    let targetScroll = 0;
+    let smoothScroll = 0;
+
+    const updateScrollTarget = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max <= 0) return 0;
-      return Math.max(0, Math.min(1, window.scrollY / max));
+      targetScroll = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
     };
-    let smoothScroll = getScrollProgress();
+    updateScrollTarget();
+    smoothScroll = targetScroll;
 
     const handleMove = (e) => {
       pointer.x = e.clientX;
@@ -166,17 +142,15 @@ export default function JungleCanvasFX() {
 
     const renderFrame = (staticOnly = false) => {
       ctx.clearRect(0, 0, width, height);
+      smoothScroll += (targetScroll - smoothScroll) * 0.08;
 
-      const targetScroll = getScrollProgress();
-      smoothScroll += (targetScroll - smoothScroll) * 0.06;
-
-      // 1. Sunlit dust motes / forest pollen (strong in Hero, fade toward twilight)
-      const pollenFactor = Math.max(0.12, 1 - smoothScroll * 1.15);
+      // 1. Sunlit pollen dust motes
+      const pollenFactor = Math.max(0.12, 1 - smoothScroll * 1.1);
       for (let i = 0; i < pollens.length; i += 1) {
         const m = pollens[i];
         if (!staticOnly) {
           m.phase += 0.015;
-          m.x += m.vx + Math.sin(m.phase) * 0.08;
+          m.x += m.vx + Math.sin(m.phase) * 0.07;
           m.y += m.vy;
           if (m.x > width + 10) m.x = -10;
           if (m.y < -10) {
@@ -185,27 +159,24 @@ export default function JungleCanvasFX() {
           }
         }
         const a = m.alpha * pollenFactor * (0.65 + 0.35 * Math.sin(m.phase));
-        if (a <= 0.01) continue;
+        if (a <= 0.015) continue;
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(246, 226, 163, ${a.toFixed(3)})`;
         ctx.fill();
       }
 
-      // 2. Warm golden-amber fireflies (subtle in Hero, richer in twilight)
+      // 2. Warm golden-amber fireflies
       for (let i = 0; i < fireflies.length; i += 1) {
         const f = fireflies[i];
-        const emergence = Math.max(
-          0,
-          Math.min(1, (smoothScroll - f.threshold + 0.22) / 0.28)
-        );
-        if (emergence <= 0.01) continue;
+        const emergence = Math.max(0, Math.min(1, (smoothScroll - f.threshold + 0.24) / 0.28));
+        if (emergence <= 0.02) continue;
 
         if (!staticOnly) {
           f.phase += f.pulseSpeed;
           f.driftPhase += f.driftSpeed;
-          f.x += f.vx + Math.sin(f.driftPhase) * 0.22;
-          f.y += f.vy + Math.cos(f.driftPhase * 0.8) * 0.14;
+          f.x += f.vx + Math.sin(f.driftPhase) * 0.2;
+          f.y += f.vy + Math.cos(f.driftPhase * 0.8) * 0.13;
 
           if (f.x < -30) f.x = width + 30;
           if (f.x > width + 30) f.x = -30;
@@ -214,13 +185,13 @@ export default function JungleCanvasFX() {
         }
 
         const pulse = 0.28 + 0.72 * Math.pow(0.5 + 0.5 * Math.sin(f.phase), 1.6);
-        const alpha = emergence * pulse * (0.48 + smoothScroll * 0.42);
+        const alpha = emergence * pulse * (0.45 + smoothScroll * 0.42);
         if (alpha <= 0.02) continue;
 
-        const r = f.glowRadius * (0.82 + pulse * 0.28);
+        const r = f.glowRadius * (0.85 + pulse * 0.24);
         const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
-        grad.addColorStop(0, `${f.palette.glow}${(alpha * 0.92).toFixed(3)})`);
-        grad.addColorStop(0.32, `${f.palette.glow}${(alpha * 0.34).toFixed(3)})`);
+        grad.addColorStop(0, `${f.palette.glow}${(alpha * 0.88).toFixed(3)})`);
+        grad.addColorStop(0.35, `${f.palette.glow}${(alpha * 0.28).toFixed(3)})`);
         grad.addColorStop(1, `${f.palette.glow}0)`);
 
         ctx.beginPath();
@@ -228,17 +199,17 @@ export default function JungleCanvasFX() {
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // Tiny bright core dot
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius * (0.75 + pulse * 0.3), 0, Math.PI * 2);
+        ctx.arc(f.x, f.y, f.radius * (0.78 + pulse * 0.26), 0, Math.PI * 2);
         ctx.fillStyle = f.palette.core;
-        ctx.globalAlpha = Math.min(1, alpha * 1.15);
+        ctx.globalAlpha = Math.min(1, alpha * 1.1);
         ctx.fill();
         ctx.globalAlpha = 1;
       }
 
-      // 3. Calm falling rainforest leaves with subtle cursor breeze push
-      if (!staticOnly) {
+      // 3. Calm falling rainforest leaves (desktop/tablet only)
+      if (!staticOnly && leafImg && leafImg.complete && leafImg.naturalWidth > 0) {
+        const aspect = leafImg.naturalHeight / leafImg.naturalWidth;
         for (let i = 0; i < leaves.length; i += 1) {
           const leaf = leaves[i];
           if (leaf.delay > 0) {
@@ -250,42 +221,33 @@ export default function JungleCanvasFX() {
           leaf.flipPhase += leaf.flipSpeed;
           leaf.rotation += leaf.rotSpeed;
 
-          // Subtle breeze deflection when cursor passes nearby
           const dx = leaf.x - pointer.x;
           const dy = leaf.y - pointer.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < 15000 && distSq > 1) {
+          if (distSq < 14000 && distSq > 1) {
             const dist = Math.sqrt(distSq);
-            const force = (1 - dist / 122) * 0.14;
-            leaf.breezeVx += (dx / dist) * force;
+            leaf.breezeVx += (dx / dist) * (1 - dist / 118) * 0.12;
           }
           leaf.breezeVx *= 0.95;
 
           leaf.x += Math.sin(leaf.swayPhase) * leaf.swayAmp + leaf.breezeVx;
           leaf.y += leaf.vy;
 
-          if (leaf.y > height + 80 || leaf.x < -90 || leaf.x > width + 90) {
+          if (leaf.y > height + 70 || leaf.x < -80 || leaf.x > width + 80) {
             leaves[i] = createFallingLeaf(width, height, false);
             continue;
           }
 
-          const foreshortenX = 0.42 + 0.58 * Math.abs(Math.cos(leaf.flipPhase));
-          const img = leafImages[leaf.variant];
+          const foreshortenX = 0.45 + 0.55 * Math.abs(Math.cos(leaf.flipPhase));
+          const drawW = leaf.size;
+          const drawH = drawW * aspect;
 
           ctx.save();
           ctx.translate(leaf.x, leaf.y);
           ctx.rotate(leaf.rotation);
           ctx.scale(foreshortenX, 1);
           ctx.globalAlpha = leaf.alpha;
-
-          if (img && img.complete && img.naturalWidth > 0) {
-            const aspect = img.naturalHeight / img.naturalWidth;
-            const drawW = leaf.size;
-            const drawH = drawW * aspect;
-            ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-          } else {
-            drawFallbackLeaf(ctx, leaf.size, leaf.variant);
-          }
+          ctx.drawImage(leafImg, -drawW / 2, -drawH / 2, drawW, drawH);
           ctx.restore();
         }
       }
@@ -320,8 +282,11 @@ export default function JungleCanvasFX() {
     };
 
     window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('mousemove', handleMove, { passive: true });
-    document.addEventListener('mouseleave', handleLeave);
+    window.addEventListener('scroll', updateScrollTarget, { passive: true });
+    if (!isMobile) {
+      window.addEventListener('mousemove', handleMove, { passive: true });
+      document.addEventListener('mouseleave', handleLeave);
+    }
     document.addEventListener('visibilitychange', handleVisibility);
     mq.addEventListener('change', handleMotionChange);
 
@@ -330,6 +295,7 @@ export default function JungleCanvasFX() {
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', updateScrollTarget);
       window.removeEventListener('mousemove', handleMove);
       document.removeEventListener('mouseleave', handleLeave);
       document.removeEventListener('visibilitychange', handleVisibility);
