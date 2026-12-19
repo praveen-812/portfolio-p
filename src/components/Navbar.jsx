@@ -71,8 +71,8 @@ export default function Navbar() {
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className={`mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3.5 py-2 transition-all duration-300 sm:px-5 sm:py-2.5 ${
           scrolled
-            ? 'jungle-glass border-[#d6a84f]/24 bg-[#08160f]/82 shadow-[0_14px_40px_-14px_rgba(3,9,6,0.88)]'
-            : 'border border-[#f2efe6]/12 bg-[#08160f]/45 backdrop-blur-md'
+            ? 'border border-[#d6a84f]/28 bg-[#07140d]/94 shadow-[0_14px_38px_-14px_rgba(2,8,5,0.92)] backdrop-blur-md'
+            : 'border border-[#f2efe6]/14 bg-[#08160f]/58 backdrop-blur-md'
         }`}
       >
         {/* Brand */}

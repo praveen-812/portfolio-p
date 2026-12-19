@@ -97,11 +97,11 @@
 
 .jungle-glass-hover:hover {
   transform: translateY(-4px);
-  border-color: rgba(214, 168, 79, 0.36);
+  border-color: rgba(154, 214, 102, 0.45);
   box-shadow:
-    0 24px 52px -18px rgba(4, 12, 8, 0.92),
-    0 0 0 1px rgba(139, 175, 85, 0.12),
-    inset 0 1px 0 rgba(232, 203, 136, 0.14);
+    0 22px 48px -18px rgba(4, 12, 8, 0.92),
+    0 0 22px -6px rgba(122, 198, 92, 0.24),
+    inset 0 1px 0 rgba(212, 240, 174, 0.14);
 }
 
 /* Natural dark slate-moss stone surface for trail stages & organic cards */
@@ -370,12 +370,86 @@ button, a {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Distinct hover glow & float for cards, navbar links, icons, and third-section leaves */
+@keyframes crown-float-bob {
+  0%, 100% { transform: translateY(0px) rotate(-10deg); }
+  50% { transform: translateY(-4px) rotate(-7deg); }
+}
+
+@keyframes about-leaf-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-12deg); }
+  50% { transform: translate3d(10px, -12px, 0) rotate(14deg); }
+}
+
+.crown-float {
+  animation: crown-float-bob 4.2s ease-in-out infinite;
+}
+
+.about-float-leaf {
+  animation: about-leaf-drift 9s ease-in-out infinite;
+}
+
+.jungle-card-glow {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.34s ease;
+}
+
+.jungle-card-glow:hover {
+  border-color: rgba(154, 214, 102, 0.48);
+  box-shadow:
+    0 22px 46px -18px rgba(3, 12, 7, 0.9),
+    0 0 22px -6px rgba(114, 192, 86, 0.24),
+    inset 0 1px 0 rgba(212, 240, 174, 0.14);
+}
+
+/* Navbar links distinct emerald hover glow */
+header nav ul a {
+  transition: color 0.22s ease, text-shadow 0.22s ease, transform 0.22s ease;
+}
+
+header nav ul a:hover {
+  color: #e4f8be;
+  text-shadow: 0 0 12px rgba(139, 206, 92, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Social icon playful lift + green/gold glow */
+a[aria-label="Instagram"],
+a[aria-label="GitHub"],
+a[aria-label="LinkedIn"],
+a[aria-label="Email"] {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.26s ease;
+}
+
+a[aria-label="Instagram"]:hover,
+a[aria-label="GitHub"]:hover,
+a[aria-label="LinkedIn"]:hover,
+a[aria-label="Email"]:hover {
+  transform: translateY(-3px) rotate(-5deg) scale(1.06);
+  border-color: rgba(164, 224, 108, 0.65);
+  box-shadow: 0 8px 18px -6px rgba(3, 12, 7, 0.8), 0 0 14px -2px rgba(128, 208, 96, 0.35);
+}
+
+/* Subtle 3D tilt feel on project & certificate cards */
+#projects article:hover,
+#certificates article:hover {
+  transform: perspective(900px) translateY(-5px) rotateX(1.2deg);
+  border-color: rgba(154, 214, 102, 0.48);
+  box-shadow:
+    0 26px 52px -18px rgba(3, 12, 7, 0.92),
+    0 0 24px -6px rgba(122, 198, 92, 0.26);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-aura,
   .hero-leaf-idle,
   .hero-leaf-rustle-l,
   .hero-leaf-rustle-r,
-  .hero-sparkle {
+  .hero-sparkle,
+  .crown-float,
+  .about-float-leaf {
     animation: none !important;
   }
 }

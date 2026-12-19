@@ -4,99 +4,116 @@ import { ArrowDown } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 /**
- * Tiny natural jungle-themed crown perched gracefully above the "P" in "Praveen G".
- * Uses small leaves, braided vine base, and subtle sunlit emerald/gold accents.
+ * Clearly visible, natural jungle-themed crown perched above the "P" in "Praveen G".
+ * Features 5 detailed green leaf blades, curling vine tendrils, dewdrop jewels,
+ * soft natural green glow, and gentle floating animation.
  */
 function JungleCrown() {
   return (
     <svg
-      viewBox="0 0 64 42"
+      viewBox="0 0 88 58"
       fill="none"
       aria-hidden="true"
-      className="pointer-events-none absolute -top-[0.38em] -left-[0.06em] h-[0.46em] w-[0.72em] -rotate-[12deg] drop-shadow-[0_2px_6px_rgba(3,10,6,0.85)]"
+      className="crown-float pointer-events-none absolute -top-[0.6em] -left-[0.14em] h-[0.68em] w-[1.06em] -rotate-[10deg]"
+      style={{
+        filter:
+          'drop-shadow(0 0 10px rgba(108, 196, 98, 0.55)) drop-shadow(0 3px 8px rgba(3, 10, 6, 0.85))',
+      }}
     >
       <defs>
-        <linearGradient id="jc-leaf-dark" x1="8" y1="36" x2="52" y2="6" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#145c3b" />
-          <stop offset="55%" stopColor="#4c8c42" />
-          <stop offset="100%" stopColor="#9cc45e" />
+        <linearGradient id="jc-leaf-dark" x1="12" y1="50" x2="72" y2="8" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#125533" />
+          <stop offset="52%" stopColor="#3c8a42" />
+          <stop offset="100%" stopColor="#9cd360" />
         </linearGradient>
-        <linearGradient id="jc-leaf-gold" x1="20" y1="32" x2="44" y2="4" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#2f7543" />
-          <stop offset="65%" stopColor="#9cc45e" />
-          <stop offset="100%" stopColor="#e8cb88" />
+        <linearGradient id="jc-leaf-bright" x1="28" y1="44" x2="60" y2="4" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1f6f3e" />
+          <stop offset="60%" stopColor="#84c452" />
+          <stop offset="100%" stopColor="#e8f3a5" />
         </linearGradient>
-        <linearGradient id="jc-vine-band" x1="10" y1="35" x2="54" y2="35" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#1a4e31" />
-          <stop offset="50%" stopColor="#6c8e3d" />
-          <stop offset="100%" stopColor="#1a4e31" />
+        <linearGradient id="jc-vine-band" x1="12" y1="48" x2="76" y2="48" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#16472c" />
+          <stop offset="50%" stopColor="#699f44" />
+          <stop offset="100%" stopColor="#16472c" />
         </linearGradient>
       </defs>
 
-      {/* Center tall leaf peak */}
+      {/* Outer tiny curling vine tendrils */}
+      <path d="M15 44C7 42 5 35 10 31" stroke="#7bc156" strokeWidth="2.1" strokeLinecap="round" />
+      <path d="M73 44C81 42 83 35 78 31" stroke="#7bc156" strokeWidth="2.1" strokeLinecap="round" />
+      <circle cx="10" cy="30" r="1.9" fill="#c6ef94" />
+      <circle cx="78" cy="30" r="1.9" fill="#c6ef94" />
+
+      {/* Center tall royal leaf spire */}
       <path
-        d="M32 4C27 13 24 22 25 32H39C40 22 37 13 32 4Z"
-        fill="url(#jc-leaf-gold)"
-        stroke="#0c2618"
-        strokeWidth="1.2"
+        d="M44 4C37 16 33 29 35 44H53C55 29 51 16 44 4Z"
+        fill="url(#jc-leaf-bright)"
+        stroke="#0b2416"
+        strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <path d="M32 7V31" stroke="#e8cb88" strokeOpacity="0.65" strokeWidth="1" strokeLinecap="round" />
+      <path d="M44 8V42" stroke="#f0f7c2" strokeOpacity="0.72" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M44 20L38 15M44 27L50 22M44 34L38 30" stroke="#e2f2b0" strokeOpacity="0.45" strokeWidth="0.9" strokeLinecap="round" />
 
-      {/* Left angled leaf tip */}
+      {/* Left-mid pointed leaf blade */}
       <path
-        d="M11 14C11 22 15 28 21 32L27 29C25 22 20 17 11 14Z"
+        d="M25 13C23 24 26 35 33 43L40 39C37 28 32 19 25 13Z"
         fill="url(#jc-leaf-dark)"
-        stroke="#0c2618"
-        strokeWidth="1.2"
+        stroke="#0b2416"
+        strokeWidth="1.3"
         strokeLinejoin="round"
       />
-      <path d="M13 16C17 20 20 24 23 30" stroke="#c8e094" strokeOpacity="0.5" strokeWidth="0.9" strokeLinecap="round" />
+      <path d="M26 16C30 24 33 32 36 40" stroke="#cfe99c" strokeOpacity="0.58" strokeWidth="1" strokeLinecap="round" />
 
-      {/* Right angled leaf tip */}
+      {/* Right-mid pointed leaf blade */}
       <path
-        d="M53 14C53 22 49 28 43 32L37 29C39 22 44 17 53 14Z"
+        d="M63 13C65 24 62 35 55 43L48 39C51 28 56 19 63 13Z"
         fill="url(#jc-leaf-dark)"
-        stroke="#0c2618"
+        stroke="#0b2416"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <path d="M62 16C58 24 55 32 52 40" stroke="#cfe99c" strokeOpacity="0.58" strokeWidth="1" strokeLinecap="round" />
+
+      {/* Far-left small leaf tip */}
+      <path
+        d="M11 24C12 33 17 40 24 44L29 40C25 32 19 26 11 24Z"
+        fill="url(#jc-leaf-dark)"
+        stroke="#0b2416"
         strokeWidth="1.2"
         strokeLinejoin="round"
       />
-      <path d="M51 16C47 20 44 24 41 30" stroke="#c8e094" strokeOpacity="0.5" strokeWidth="0.9" strokeLinecap="round" />
 
-      {/* Tiny side curling vine tendrils */}
+      {/* Far-right small leaf tip */}
       <path
-        d="M11 32C6 31 5 26 8 24"
-        stroke="#7fa94e"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M53 32C58 31 59 26 56 24"
-        stroke="#7fa94e"
-        strokeWidth="1.6"
-        strokeLinecap="round"
+        d="M77 24C76 33 71 40 64 44L59 40C63 32 69 26 77 24Z"
+        fill="url(#jc-leaf-dark)"
+        stroke="#0b2416"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
       />
 
       {/* Braided natural vine crown band */}
       <path
-        d="M11 32C20 35 44 35 53 32L51 37C42 39.5 22 39.5 13 37L11 32Z"
+        d="M14 43C26 47.5 62 47.5 74 43L71 50C59 53.8 29 53.8 17 50L14 43Z"
         fill="url(#jc-vine-band)"
-        stroke="#0c2618"
-        strokeWidth="1.2"
+        stroke="#0b2416"
+        strokeWidth="1.4"
         strokeLinejoin="round"
       />
       <path
-        d="M16 34.5C24 36.2 40 36.2 48 34.5"
-        stroke="#d6a84f"
-        strokeOpacity="0.7"
-        strokeWidth="1"
+        d="M21 47C33 49.6 55 49.6 67 47"
+        stroke="#e8cb88"
+        strokeOpacity="0.72"
+        strokeWidth="1.2"
         strokeLinecap="round"
       />
 
-      {/* Tiny sunlit dewdrop jewels on leaf tips */}
-      <circle cx="32" cy="18" r="2.1" fill="#f3dc9a" stroke="#16472c" strokeWidth="0.8" />
-      <circle cx="19" cy="24" r="1.4" fill="#d9eeab" />
-      <circle cx="45" cy="24" r="1.4" fill="#d9eeab" />
+      {/* Tiny sunlit dewdrop emerald/gold gems */}
+      <circle cx="44" cy="24" r="3" fill="#f5e3a4" stroke="#134227" strokeWidth="1" />
+      <circle cx="30" cy="30" r="1.9" fill="#d9f5a8" />
+      <circle cx="58" cy="30" r="1.9" fill="#d9f5a8" />
+      <circle cx="44" cy="48.5" r="2.2" fill="#e8cb88" stroke="#103620" strokeWidth="0.8" />
     </svg>
   );
 }
@@ -377,8 +394,8 @@ export default function Hero() {
           <span className="h-px w-7 bg-gradient-to-l from-transparent to-[#d6a84f]/75 sm:w-12" />
         </motion.div>
 
-        {/* Monumental Editorial Serif Name with Small Jungle Crown Above "P" */}
-        <h1 className="font-display pt-[0.24em] text-[2.75rem] leading-[1.08] font-semibold tracking-[-0.02em] text-[#f2efe6] drop-shadow-[0_6px_24px_rgba(3,10,6,0.78)] sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+        {/* Monumental Editorial Serif Name with Clearly Visible Glowing Jungle Crown Above "P" */}
+        <h1 className="font-display pt-[0.42em] text-[2.75rem] leading-[1.08] font-semibold tracking-[-0.02em] text-[#f2efe6] drop-shadow-[0_6px_24px_rgba(3,10,6,0.78)] sm:text-6xl md:text-7xl lg:text-[5.25rem]">
           <span className="relative inline-block">
             <JungleCrown />
             <span className="text-gold-gradient">{firstLetter}</span>

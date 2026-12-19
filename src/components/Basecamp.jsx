@@ -42,45 +42,43 @@ const STAGE_ACCENTS = {
   },
 };
 
-function CornerLeafAccent({ className = '', flip = false }) {
+function SmallBotanicalLeaf({ className = '', variant = 0 }) {
+  const palettes = [
+    ['#155b38', '#4e8d44', '#9bc25f'],
+    ['#104328', '#337542', '#7da850'],
+    ['#22522d', '#628a3d', '#c6d687'],
+  ];
+  const [c0, c1, c2] = palettes[variant % palettes.length];
+  const id = `bc-leaf-${variant}`;
   return (
-    <svg
-      viewBox="0 0 120 120"
-      fill="none"
-      aria-hidden="true"
-      className={`${className} ${flip ? '-scale-x-100' : ''}`}
-    >
-      <path
-        d="M8 110 C22 72, 46 38, 108 14 C82 54, 58 84, 8 110 Z"
-        fill="url(#leafGradA)"
-        fillOpacity="0.88"
-      />
-      <path
-        d="M12 106 C38 78, 66 52, 106 16"
-        stroke="#c9dc9f"
-        strokeOpacity="0.45"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M16 98 C12 72, 24 44, 54 22 C44 48, 36 74, 16 98 Z"
-        fill="url(#leafGradB)"
-        fillOpacity="0.8"
-      />
+    <svg viewBox="0 0 36 52" fill="none" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id="leafGradA" x1="8" y1="110" x2="108" y2="14" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#102a1d" />
-          <stop offset="55%" stopColor="#176b45" />
-          <stop offset="100%" stopColor="#8baf55" />
-        </linearGradient>
-        <linearGradient id="leafGradB" x1="16" y1="98" x2="54" y2="22" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#102a1d" />
-          <stop offset="100%" stopColor="#607d3b" />
+        <linearGradient id={id} x1="6" y1="48" x2="30" y2="4" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={c0} />
+          <stop offset="55%" stopColor={c1} />
+          <stop offset="100%" stopColor={c2} />
         </linearGradient>
       </defs>
+      <path
+        d="M18 2C7 13 3 27 8 40C11 46 15 49 18 50C21 49 25 46 28 40C33 27 29 13 18 2Z"
+        fill={`url(#${id})`}
+        stroke="#0a2115"
+        strokeOpacity="0.45"
+        strokeWidth="0.9"
+      />
+      <path d="M18 5V48" stroke="#e6eab8" strokeOpacity="0.45" strokeWidth="0.9" strokeLinecap="round" />
     </svg>
   );
 }
+
+const BASECAMP_LEAVES = [
+  { id: 'bc-tl', cls: '-top-3 left-5 w-6 sm:w-7', rot: -32, variant: 0, delay: '0s' },
+  { id: 'bc-tr', cls: '-top-3 right-6 w-5 sm:w-6', rot: 36, variant: 1, delay: '0.9s' },
+  { id: 'bc-l', cls: 'top-[42%] -left-4 w-5 sm:w-6', rot: -88, variant: 2, delay: '1.4s' },
+  { id: 'bc-r', cls: 'top-[38%] -right-4 w-5 sm:w-6', rot: 88, variant: 0, delay: '0.6s' },
+  { id: 'bc-bl', cls: '-bottom-3 left-8 w-5 sm:w-6', rot: -142, variant: 1, delay: '1.8s' },
+  { id: 'bc-br', cls: '-bottom-2.5 right-7 w-6 sm:w-7', rot: 140, variant: 2, delay: '1.1s' },
+];
 
 export default function Basecamp() {
   const [prefersReduced] = useState(
@@ -91,7 +89,6 @@ export default function Basecamp() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [typedText, setTypedText] = useState(() => (prefersReduced ? TYPED_ROLES[0] : ''));
   const [isDeleting, setIsDeleting] = useState(false);
-  const [vinesLoaded, setVinesLoaded] = useState(true);
 
   useEffect(() => {
     if (prefersReduced) {
@@ -166,10 +163,44 @@ export default function Basecamp() {
       id="basecamp"
       className="relative overflow-x-clip px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32"
     >
+      {/* Dedicated Basecamp Rainforest Stream & Mossy Boulders Background Image */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{
+          maskImage:
+            'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,0.92) 86%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,0.92) 86%, transparent 100%)',
+        }}
+      >
+        <img
+          src="/images/jungle/canopy-twilight.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-center opacity-55"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(8,22,15,0.68) 0%, rgba(10,28,19,0.52) 48%, rgba(8,22,15,0.82) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 58% at 24% 38%, rgba(108, 176, 88, 0.14) 0%, transparent 65%)',
+          }}
+        />
+      </div>
+
       {/* Seamless canopy-to-mossy-depth transition veil */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-transparent via-[#08160f]/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-transparent via-[#08160f]/35 to-transparent"
       />
 
       {/* Ambient dappled golden canopy warmth (radial gradient — zero heavy blur pass) */}
@@ -207,56 +238,75 @@ export default function Basecamp() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="flex justify-center lg:col-span-5"
           >
-            <div className="group relative w-full max-w-[330px] sm:max-w-[370px]" data-cursor="card">
-              {/* Shifting dappled golden sunlight aura behind the frame */}
+            <div className="group relative w-full max-w-[300px] sm:max-w-[330px]" data-cursor="card">
+              {/* Soft natural emerald & sunlit gold halo (lightweight radial gradient) */}
               <div
                 aria-hidden="true"
-                className="animate-sunlight-pulse pointer-events-none absolute -inset-6 rounded-[2.6rem] opacity-55 blur-2xl"
+                className="hero-aura pointer-events-none absolute -inset-8 rounded-[2.6rem]"
                 style={{
                   background:
-                    'radial-gradient(circle at 28% 20%, rgba(214, 168, 79, 0.28) 0%, transparent 52%), radial-gradient(circle at 80% 82%, rgba(23, 107, 69, 0.35) 0%, transparent 58%)',
+                    'radial-gradient(circle at 30% 22%, rgba(214, 168, 79, 0.2) 0%, rgba(74, 138, 72, 0.16) 44%, transparent 72%)',
                 }}
               />
 
-              {/* Subtle offset mossy botanical backplate */}
+              {/* Sleek offset botanical outer hairline ring */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-2.5 rounded-[2.2rem] border border-[#8baf55]/20 bg-[#102a1d]/35 transition-transform duration-500 group-hover:rotate-[1deg] group-hover:border-[#d6a84f]/35"
+                className="pointer-events-none absolute -inset-2.5 rounded-[2.1rem] border border-[#8baf55]/26 bg-[#0d2418]/30 transition-all duration-500 group-hover:scale-[1.015] group-hover:border-[#d6a84f]/42"
               />
 
-              {/* Hanging photorealistic vine arch wrapping upper & side edges */}
-              {vinesLoaded && (
-                <img
-                  src="/images/jungle/vines-frame.webp"
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  onError={() => setVinesLoaded(false)}
-                  className="animate-vine-drift pointer-events-none absolute -top-9 -left-8 z-20 w-[calc(100%+4rem)] max-w-none select-none opacity-95 drop-shadow-[0_10px_18px_rgba(3,10,6,0.7)] sm:-top-11 sm:-left-10 sm:w-[calc(100%+5rem)]"
-                />
-              )}
-
-              {/* Subtle botanical leaf accents behind outer bottom edge with gentle wind sway */}
-              <CornerLeafAccent
-                flip
-                className="animate-canopy-sway pointer-events-none absolute -bottom-6 -left-7 z-0 h-20 w-20 rotate-90 opacity-85 drop-shadow-[0_8px_16px_rgba(3,10,6,0.65)] sm:h-24 sm:w-24"
+              {/* Subtle airy trailing jungle vine wisps draped delicately outside the top corners */}
+              <img
+                src="/images/jungle/sprig-left.webp"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="pointer-events-none absolute -top-4 -left-7 z-0 h-[58%] w-auto select-none object-contain opacity-80 transition-transform duration-700 group-hover:-rotate-3 sm:-left-9"
               />
-              <CornerLeafAccent className="animate-canopy-sway pointer-events-none absolute -right-7 -bottom-5 z-0 h-16 w-16 -rotate-12 opacity-75 drop-shadow-[0_8px_16px_rgba(3,10,6,0.65)] sm:h-20 sm:w-20" />
+              <img
+                src="/images/jungle/sprig-right.webp"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="pointer-events-none absolute -top-4 -right-7 z-0 h-[54%] w-auto select-none object-contain opacity-80 transition-transform duration-700 group-hover:rotate-3 sm:-right-9"
+              />
 
-              {/* Portrait Frame */}
-              <div className="relative z-10 overflow-hidden rounded-[2rem] border border-[#d6a84f]/30 bg-[#0b1b13]/85 p-2.5 shadow-[0_26px_60px_-22px_rgba(2,9,5,0.92)] backdrop-blur-md transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#e8cb88]/55 group-hover:shadow-[0_32px_70px_-20px_rgba(2,9,5,0.95),0_0_32px_-12px_rgba(214,168,79,0.28)]">
-                {/* Soft dappled golden sheen strictly along the outer frame border */}
+              {/* Delicate small jungle leaves spaced cleanly around the outer border */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+                {BASECAMP_LEAVES.map((leaf) => (
+                  <span
+                    key={leaf.id}
+                    className={`absolute ${leaf.cls} origin-bottom`}
+                    style={{ transform: `rotate(${leaf.rot}deg)` }}
+                  >
+                    <span
+                      className="hero-leaf-idle block transition-transform duration-500 group-hover:scale-110"
+                      style={{ '--lr': '0deg', animationDelay: leaf.delay }}
+                    >
+                      <SmallBotanicalLeaf
+                        variant={leaf.variant}
+                        className="h-auto w-full drop-shadow-[0_3px_6px_rgba(3,10,6,0.72)]"
+                      />
+                    </span>
+                  </span>
+                ))}
+              </div>
+
+              {/* Refined Portrait Frame */}
+              <div className="relative z-10 overflow-hidden rounded-[1.85rem] border border-[#d6a84f]/38 bg-[#0b1b13]/90 p-2 shadow-[0_22px_48px_-20px_rgba(2,9,5,0.9)] transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#e8cb88]/62 group-hover:shadow-[0_26px_56px_-18px_rgba(2,9,5,0.94),0_0_24px_-10px_rgba(214,168,79,0.28)]">
+                {/* Soft sunlit edge sheen */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[2rem] opacity-45 transition-opacity duration-500 group-hover:opacity-80"
+                  className="pointer-events-none absolute inset-0 rounded-[1.85rem] opacity-50 transition-opacity duration-500 group-hover:opacity-85"
                   style={{
                     background:
-                      'linear-gradient(135deg, rgba(232, 203, 136, 0.22) 0%, transparent 32%, transparent 68%, rgba(139, 175, 85, 0.18) 100%)',
+                      'linear-gradient(135deg, rgba(232, 203, 136, 0.18) 0%, transparent 32%, transparent 68%, rgba(139, 175, 85, 0.16) 100%)',
                   }}
                 />
 
-                <div className="relative aspect-square overflow-hidden rounded-[1.5rem] bg-[#08160f]">
+                <div className="relative aspect-square overflow-hidden rounded-[1.4rem] bg-[#08160f]">
                   <img
                     src={PROFILE.profileImage}
                     alt={`${PROFILE.name} — ${PROFILE.role}`}
