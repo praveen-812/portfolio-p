@@ -277,12 +277,14 @@
   }
 }
 
-/* Hide default cursor on desktop when custom nature cursor is active */
+/* Hide default OS cursor everywhere on desktop when custom monstera leaf cursor is active */
 @media (pointer: fine) {
   body.custom-cursor-enabled,
+  body.custom-cursor-enabled *,
   body.custom-cursor-enabled a,
-  body.custom-cursor-enabled button {
-    cursor: none;
+  body.custom-cursor-enabled button,
+  body.custom-cursor-enabled [role="button"] {
+    cursor: none !important;
   }
 }
 

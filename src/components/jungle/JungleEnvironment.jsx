@@ -151,100 +151,9 @@ function MossyRockFormation() {
 }
 
 /**
- * Realistic translucent cascading tropical waterfall blending naturally into the
- * misty jungle backdrop above the mossy rocks & forest stream pool.
+ * Realistic translucent cascading tropical waterfall removed per user request.
+ * Mossy rock formations, original video, trees, foliage, and wildlife remain preserved.
  */
-function TropicalWaterfall({ reducedMotion }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute top-[20%] left-[8%] h-[58vh] w-[180px] overflow-hidden opacity-72 sm:left-[12%] sm:w-[230px] md:left-[15%] lg:w-[260px]"
-    >
-      {/* Subtle dark mossy cliff backdrop recess behind the waterfall */}
-      <div
-        className="absolute inset-x-[12%] top-0 bottom-[14%] rounded-b-3xl"
-        style={{
-          background:
-            'linear-gradient(180deg, transparent 0%, rgba(7, 22, 16, 0.52) 18%, rgba(8, 24, 18, 0.68) 65%, transparent 100%)',
-        }}
-      />
-
-      {/* Primary cascading translucent water sheet */}
-      <div
-        className="absolute inset-x-[24%] top-[8%] bottom-[12%] overflow-hidden rounded-t-lg opacity-82"
-        style={{
-          background:
-            'linear-gradient(90deg, rgba(160,214,200,0.06) 0%, rgba(208,242,232,0.34) 24%, rgba(235,252,248,0.52) 50%, rgba(190,232,222,0.3) 76%, rgba(150,206,192,0.05) 100%)',
-          maskImage:
-            'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 84%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 84%, transparent 100%)',
-        }}
-      >
-        {/* Fast vertical falling water filaments (GPU transform only) */}
-        <div className={reducedMotion ? 'absolute inset-0' : 'wf-stream-fast absolute -inset-y-full inset-x-0'}>
-          <div
-            className="h-full w-full"
-            style={{
-              backgroundImage:
-                'repeating-linear-gradient(90deg, transparent 0px, transparent 5px, rgba(236,252,248,0.42) 7px, rgba(188,234,224,0.12) 11px, transparent 17px), repeating-linear-gradient(180deg, rgba(255,255,255,0.45) 0px, rgba(255,255,255,0.06) 44px, rgba(220,248,242,0.38) 88px, rgba(255,255,255,0.08) 140px)',
-            }}
-          />
-        </div>
-        {/* Slower deeper water sheen */}
-        <div className={reducedMotion ? 'absolute inset-0' : 'wf-stream-slow absolute -inset-y-full inset-x-0'}>
-          <div
-            className="h-full w-full opacity-75"
-            style={{
-              backgroundImage:
-                'repeating-linear-gradient(90deg, transparent 0px, rgba(214,244,236,0.32) 3px, transparent 9px, rgba(242,255,252,0.3) 14px, transparent 22px)',
-            }}
-          />
-        </div>
-      </div>
-
-      {/* Narrow secondary side trickle falling off upper mossy ledge */}
-      <div
-        className="absolute top-[22%] bottom-[16%] left-[12%] w-[14%] overflow-hidden opacity-65"
-        style={{
-          background:
-            'linear-gradient(180deg, transparent 0%, rgba(214,246,238,0.32) 16%, rgba(190,232,222,0.22) 82%, transparent 100%)',
-        }}
-      >
-        <div
-          className={reducedMotion ? 'h-full w-full' : 'wf-stream-mid absolute -inset-y-full inset-x-0'}
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(180deg, rgba(242,255,252,0.5) 0px, rgba(242,255,252,0.08) 38px, rgba(220,248,240,0.42) 76px)',
-          }}
-        />
-      </div>
-
-      {/* Sunlit foam crest where water spills over upper rock */}
-      <div
-        className="absolute top-[7.5%] right-[22%] left-[22%] h-3 rounded-full opacity-75"
-        style={{
-          background:
-            'radial-gradient(ellipse 65% 80% at 50% 50%, rgba(240,253,249,0.75) 0%, rgba(196,234,224,0.3) 55%, transparent 100%)',
-        }}
-      />
-
-      {/* Subtle splash mist clouds rising at waterfall base */}
-      <div
-        className={reducedMotion ? 'absolute inset-x-[4%] bottom-[6%] h-20' : 'wf-mist absolute inset-x-[4%] bottom-[6%] h-20'}
-        style={{
-          background:
-            'radial-gradient(ellipse 52% 48% at 50% 62%, rgba(224,248,242,0.44) 0%, rgba(154,210,192,0.22) 48%, transparent 78%)',
-        }}
-      />
-      {/* Gentle water ripple rings at bottom pool */}
-      <div
-        className={reducedMotion ? 'absolute right-[10%] bottom-[5%] left-[10%] h-6' : 'wf-ripple absolute right-[10%] bottom-[5%] left-[10%] h-6 rounded-full border border-[#d6f4ec]/28'}
-      />
-    </div>
-  );
-}
-
 export default function JungleEnvironment() {
   const [mountVideo, setMountVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
@@ -357,41 +266,19 @@ export default function JungleEnvironment() {
           0%, 100% { transform: rotate(0deg); }
           50% { transform: rotate(0.45deg) translate3d(0, 2px, 0); }
         }
-        @keyframes wf-fall {
-          0% { transform: translate3d(0, 0%, 0); }
-          100% { transform: translate3d(0, 50%, 0); }
-        }
-        @keyframes wf-mist-rise {
-          0%, 100% { opacity: 0.55; transform: translate3d(0, 0, 0) scale(1); }
-          50% { opacity: 0.85; transform: translate3d(0, -6px, 0) scale(1.08); }
-        }
-        @keyframes wf-ripple-expand {
-          0% { opacity: 0.48; transform: scaleX(0.65) scaleY(0.75); }
-          100% { opacity: 0; transform: scaleX(1.3) scaleY(1.25); }
-        }
         .jungle-env-poster-drift { animation: jungle-env-drift 28s ease-in-out infinite; }
         .jungle-env-ray-a { animation: jungle-env-ray 14s ease-in-out infinite; }
         .jungle-env-ray-b { animation: jungle-env-ray 19s ease-in-out -6s infinite; }
         .jungle-env-sway-l { animation: jungle-env-sway-left 11s ease-in-out infinite; transform-origin: left bottom; }
         .jungle-env-sway-r { animation: jungle-env-sway-right 13s ease-in-out -4s infinite; transform-origin: right bottom; }
         .jungle-env-branch { animation: jungle-env-branch-sway 15s ease-in-out infinite; transform-origin: top right; }
-        .wf-stream-fast { animation: wf-fall 1.7s linear infinite; }
-        .wf-stream-mid { animation: wf-fall 2.4s linear infinite; }
-        .wf-stream-slow { animation: wf-fall 3.1s linear infinite; }
-        .wf-mist { animation: wf-mist-rise 4.6s ease-in-out infinite; }
-        .wf-ripple { animation: wf-ripple-expand 2.6s ease-out infinite; }
         @media (prefers-reduced-motion: reduce) {
           .jungle-env-poster-drift,
           .jungle-env-ray-a,
           .jungle-env-ray-b,
           .jungle-env-sway-l,
           .jungle-env-sway-r,
-          .jungle-env-branch,
-          .wf-stream-fast,
-          .wf-stream-mid,
-          .wf-stream-slow,
-          .wf-mist,
-          .wf-ripple {
+          .jungle-env-branch {
             animation: none !important;
           }
         }
@@ -517,9 +404,8 @@ export default function JungleEnvironment() {
         }}
       />
 
-      {/* Layer 5: Restored Cascading Tropical Waterfall & Mossy Rock Formations */}
+      {/* Layer 5: Restored Mossy Jungle Rock & Stone Formations */}
       <motion.div style={{ opacity: scenicOpacity }} className="absolute inset-0">
-        <TropicalWaterfall reducedMotion={reducedMotion} />
         <MossyRockFormation />
       </motion.div>
 
