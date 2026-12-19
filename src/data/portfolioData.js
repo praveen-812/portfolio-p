@@ -3,7 +3,7 @@ export const PROFILE = {
   firstName: 'Praveen',
   role: 'Aspiring Full Stack Developer',
   tagline:
-    'Crafting futuristic, high-performance web experiences from responsive React interfaces to scalable Node.js & database architectures.',
+    'Crafting refined, high-performance web experiences from responsive React interfaces to scalable Node.js & database architectures.',
   availability: 'Open to Full Stack Internships & Junior Roles',
   location: 'India',
   email: 'praveenmoorthy812@gmail.com',
@@ -24,34 +24,77 @@ export const TYPED_ROLES = [
   'Database & API Learner',
 ];
 
+export const FULLSTACK_TRAIL = [
+  {
+    id: 'ui-frontend',
+    step: '01',
+    title: 'UI & Frontend',
+    subtitle: 'Interfaces & Responsive Craft',
+    description:
+      'Accessible, component-driven web interfaces with semantic markup, fluid layouts, and calm motion.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript ES6+', 'React JS', 'Tailwind CSS', 'Bootstrap'],
+    accent: 'emerald',
+  },
+  {
+    id: 'backend-api',
+    step: '02',
+    title: 'Backend & API',
+    subtitle: 'Server Logic & REST Routing',
+    description:
+      'Structured Node.js and Express.js APIs with clean route handlers, middleware validation, and reliable responses.',
+    technologies: ['Node.js', 'Express.js', 'REST APIs', 'Middleware'],
+    accent: 'moss',
+  },
+  {
+    id: 'database',
+    step: '03',
+    title: 'Database',
+    subtitle: 'Relational & Document Data',
+    description:
+      'Normalized MySQL schemas for structured records and flexible MongoDB collections for modern web apps.',
+    technologies: ['MySQL', 'MongoDB', 'Schema Design', 'CRUD Queries'],
+    accent: 'bark',
+  },
+  {
+    id: 'deployment',
+    step: '04',
+    title: 'Deployment',
+    subtitle: 'Builds & Cross-Device Delivery',
+    description:
+      'Production-ready Vite bundling, clean Git/GitHub version workflows, and responsive testing across screens.',
+    technologies: ['Vite Builds', 'Git & GitHub', 'Responsive QA', 'Static Hosting'],
+    accent: 'gold',
+  },
+];
+
 export const ABOUT_HIGHLIGHTS = [
   {
     id: 'passion',
     title: 'Passion for Code',
     description:
       'Every line of code is an opportunity to turn a complex idea into an intuitive, fast, and memorable digital product.',
-    accent: 'from-purple-500/20 to-indigo-500/10',
+    accent: 'from-[#176b45]/30 to-[#102a1d]/20',
   },
   {
     id: 'learning',
     title: 'Continuous Learning',
     description:
       'Currently mastering end-to-end Full Stack Development — bridging pixel-accurate frontends with reliable REST APIs and databases.',
-    accent: 'from-blue-500/20 to-cyan-500/10',
+    accent: 'from-[#607d3b]/25 to-[#102a1d]/20',
   },
   {
     id: 'goals',
     title: 'Career Vision',
     description:
       'Aiming to join an engineering team where I can ship production React + Node.js features, collaborate closely, and grow into a versatile full stack engineer.',
-    accent: 'from-cyan-500/20 to-purple-500/10',
+    accent: 'from-[#d6a84f]/22 to-[#102a1d]/20',
   },
   {
     id: 'teamwork',
     title: 'Entrepreneurial Mindset',
     description:
       'Awarded 2nd Place at SLA Startup Empire Competition with Team Bridge (Project Talara), blending product thinking with technical execution.',
-    accent: 'from-fuchsia-500/20 to-blue-500/10',
+    accent: 'from-[#654a32]/30 to-[#102a1d]/20',
   },
 ];
 
@@ -60,22 +103,22 @@ export const SKILL_CATEGORIES = [
     id: 'frontend',
     label: 'Frontend',
     subtitle: 'Interfaces, Motion & Responsive Design',
-    accent: 'purple',
+    accent: 'emerald',
     skills: [
       {
         name: 'HTML',
         short: 'HTML5',
         level: 'Core Foundation',
         description: 'Semantic markup, accessible document structure, and SEO-ready layouts.',
-        color: '#f97316',
+        color: '#d6a84f',
         badge: 'Markup',
       },
       {
         name: 'CSS',
         short: 'CSS3',
         level: 'Core Foundation',
-        description: 'Flexbox, Grid, custom properties, keyframe animations, and glassmorphism.',
-        color: '#38bdf8',
+        description: 'Flexbox, Grid, custom properties, keyframe animations, and translucent surface styling.',
+        color: '#8baf55',
         badge: 'Styling',
       },
       {
@@ -83,7 +126,7 @@ export const SKILL_CATEGORIES = [
         short: 'JS ES6+',
         level: 'Core Language',
         description: 'Async/await, DOM manipulation, modular architecture, and modern ES6+ patterns.',
-        color: '#facc15',
+        color: '#e8cb88',
         badge: 'Language',
       },
       {
@@ -91,15 +134,15 @@ export const SKILL_CATEGORIES = [
         short: 'React',
         level: 'Primary UI',
         description: 'Component-driven UIs, hooks, state management, and smooth SPA navigation.',
-        color: '#22d3ee',
+        color: '#6fb58a',
         badge: 'Library',
       },
       {
         name: 'Tailwind CSS',
         short: 'Tailwind',
         level: 'Utility First',
-        description: 'Rapid design systems, dark themes, responsive breakpoints, and custom tokens.',
-        color: '#38bdf8',
+        description: 'Rapid design systems, cohesive dark themes, responsive breakpoints, and custom tokens.',
+        color: '#8baf55',
         badge: 'Framework',
       },
       {
@@ -107,7 +150,7 @@ export const SKILL_CATEGORIES = [
         short: 'Bootstrap',
         level: 'Component Kit',
         description: 'Responsive grid systems, rapid prototyping, and cross-browser UI components.',
-        color: '#a855f7',
+        color: '#b08968',
         badge: 'UI Kit',
       },
     ],
@@ -116,14 +159,14 @@ export const SKILL_CATEGORIES = [
     id: 'backend',
     label: 'Backend',
     subtitle: 'Server Logic, Routing & REST APIs',
-    accent: 'blue',
+    accent: 'moss',
     skills: [
       {
         name: 'Node.js',
         short: 'Node',
         level: 'Runtime',
         description: 'Event-driven server architecture, npm ecosystem, and asynchronous I/O workflows.',
-        color: '#4ade80',
+        color: '#8baf55',
         badge: 'Runtime',
       },
       {
@@ -131,7 +174,7 @@ export const SKILL_CATEGORIES = [
         short: 'Express',
         level: 'API Framework',
         description: 'RESTful route design, middleware pipelines, validation, and authentication flows.',
-        color: '#e2e8f0',
+        color: '#d6a84f',
         badge: 'Framework',
       },
     ],
@@ -140,14 +183,14 @@ export const SKILL_CATEGORIES = [
     id: 'database',
     label: 'Database',
     subtitle: 'Structured & Document Data Persistence',
-    accent: 'cyan',
+    accent: 'gold',
     skills: [
       {
         name: 'MySQL',
         short: 'MySQL',
         level: 'Relational SQL',
         description: 'Normalized schemas, joins, indexing, and structured relational queries.',
-        color: '#60a5fa',
+        color: '#c9a46b',
         badge: 'SQL',
       },
       {
@@ -155,7 +198,7 @@ export const SKILL_CATEGORIES = [
         short: 'MongoDB',
         level: 'NoSQL Document',
         description: 'Flexible document schemas, CRUD aggregations, and MERN-stack data modeling.',
-        color: '#34d399',
+        color: '#5fa378',
         badge: 'NoSQL',
       },
     ],
@@ -180,7 +223,7 @@ export const PROJECTS = [
     // Replace null with '/images/projects/talara.png' once you add your screenshot
     image: null,
     expectedPath: 'public/images/projects/talara.png',
-    previewTheme: 'from-purple-600/30 via-blue-600/20 to-cyan-500/20',
+    previewTheme: 'from-[#176b45]/35 via-[#102a1d]/45 to-[#d6a84f]/20',
     liveUrl: '#contact',
     githubUrl: 'https://github.com/',
   },
@@ -195,13 +238,13 @@ export const PROJECTS = [
     highlights: [
       'Built modular React components with fluid Framer Motion transitions.',
       'Implemented RESTful Express routes with structured error handling.',
-      'Designed dark glassmorphic analytics cards for task velocity tracking.',
+      'Designed modern translucent analytics cards for task velocity tracking.',
     ],
     tags: ['React JS', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
     // Replace null with '/images/projects/devflow.png' once you add your screenshot
     image: null,
     expectedPath: 'public/images/projects/devflow.png',
-    previewTheme: 'from-blue-600/30 via-indigo-600/20 to-purple-500/20',
+    previewTheme: 'from-[#607d3b]/30 via-[#102a1d]/45 to-[#176b45]/25',
     liveUrl: '#contact',
     githubUrl: 'https://github.com/',
   },
@@ -222,18 +265,18 @@ export const PROJECTS = [
     // Replace null with '/images/projects/inventory.png' once you add your screenshot
     image: null,
     expectedPath: 'public/images/projects/inventory.png',
-    previewTheme: 'from-cyan-600/30 via-blue-600/20 to-emerald-500/20',
+    previewTheme: 'from-[#654a32]/35 via-[#102a1d]/45 to-[#607d3b]/25',
     liveUrl: '#contact',
     githubUrl: 'https://github.com/',
   },
   {
-    id: 'futuristic-ui-kit',
-    title: 'NeonGlass Component Showcase',
+    id: 'refined-ui-kit',
+    title: 'Canopy UI Component Showcase',
     category: 'Frontend UI',
     featured: false,
     year: '2026',
     description:
-      'An interactive frontend design system exploring modern glassmorphism, micro-interactions, responsive layouts, and accessible form controls.',
+      'An interactive frontend design system exploring modern translucent surfaces, calm micro-interactions, responsive layouts, and accessible form controls.',
     highlights: [
       'Crafted reusable React cards, modals, and keyboard-accessible drawers.',
       'Optimized CSS & Tailwind utilities for smooth 60fps animations.',
@@ -243,7 +286,7 @@ export const PROJECTS = [
     // Replace null with '/images/projects/neonglass.png' once you add your screenshot
     image: null,
     expectedPath: 'public/images/projects/neonglass.png',
-    previewTheme: 'from-fuchsia-600/30 via-purple-600/20 to-blue-500/20',
+    previewTheme: 'from-[#d6a84f]/22 via-[#102a1d]/45 to-[#654a32]/30',
     liveUrl: '#contact',
     githubUrl: 'https://github.com/',
   },
@@ -262,7 +305,7 @@ export const CERTIFICATES = [
     image: '/images/certificates/ibm-certificate.jpeg',
     verifyUrl:
       'https://courses.slainstitute.skillsnetwork.site/certificates/9ee829022adb452e81847a78a1b90c9a',
-    accent: 'blue',
+    accent: 'emerald',
   },
   {
     id: 'sla-startup-empire',
@@ -275,7 +318,7 @@ export const CERTIFICATES = [
       'Certificate of Achievement in Recognition of Excellence in Entrepreneurship — secured Second Place among 25 competing teams for innovation, visionary thinking, and teamwork.',
     image: '/images/certificates/sla-startup-empire.jpeg',
     verifyUrl: null,
-    accent: 'purple',
+    accent: 'gold',
   },
   {
     id: 'sla-certificate-2',
@@ -290,7 +333,7 @@ export const CERTIFICATES = [
     image: null,
     expectedPath: 'public/images/certificates/sla-certificate-2.jpeg',
     verifyUrl: null,
-    accent: 'cyan',
+    accent: 'bark',
   },
 ];
 

@@ -1,211 +1,283 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --galaxy-bg: #03040c;
-  --galaxy-surface: #090b1a;
-  --galaxy-primary: #a855f7;
-  --galaxy-secondary: #38bdf8;
-  --galaxy-accent: #67e8f9;
-  --galaxy-starlight: #fde68a;
-  --galaxy-orb-1: rgba(139, 92, 246, 0.24);
-  --galaxy-orb-2: rgba(56, 189, 248, 0.18);
-  --galaxy-orb-3: rgba(236, 72, 153, 0.14);
-  --galaxy-gradient-text: linear-gradient(135deg, #f8fafc 0%, #c4b5fd 32%, #67e8f9 68%, #a855f7 100%);
-  --galaxy-button-gradient: linear-gradient(90deg, #7c3aed 0%, #2563eb 52%, #06b6d4 100%);
-  --galaxy-glow: rgba(139, 92, 246, 0.45);
-  --galaxy-border-accent: rgba(103, 232, 249, 0.4);
-  --galaxy-bg-radial: radial-gradient(ellipse at 20% 20%, rgba(49, 46, 129, 0.28) 0%, transparent 55%), radial-gradient(ellipse at 82% 76%, rgba(88, 28, 135, 0.22) 0%, transparent 52%), radial-gradient(ellipse at 50% 50%, #050716 0%, #03040c 100%);
+  --jungle-deep: #08160f;
+  --jungle-forest: #102a1d;
+  --jungle-emerald: #176b45;
+  --jungle-moss: #607d3b;
+  --jungle-leaf: #8baf55;
+  --jungle-bark: #654a32;
+  --jungle-gold: #d6a84f;
+  --jungle-gold-soft: #e8cb88;
+  --jungle-cream: #f2efe6;
+  --jungle-muted: #b6c0b2;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--galaxy-bg);
-    color: #f1f5f9;
+    background-color: var(--jungle-deep);
+    color: var(--jungle-cream);
     font-family: var(--font-sans);
   }
 
   body {
     margin: 0;
-    background-color: var(--galaxy-bg);
+    background-color: var(--jungle-deep);
+    color: var(--jungle-cream);
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    font-variation-settings: "SOFT" 45, "WONK" 0;
+  }
+
+  ::selection {
+    background-color: rgba(214, 168, 79, 0.3);
+    color: #f8eed2;
   }
 }
 
-/* Custom sleek dark scrollbar */
+/* Custom subtle dark-emerald & sunlight-gold scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--galaxy-bg);
+  background: var(--jungle-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--galaxy-button-gradient);
+  background: linear-gradient(180deg, rgba(23, 107, 69, 0.85) 0%, rgba(96, 125, 59, 0.8) 55%, rgba(214, 168, 79, 0.72) 100%);
+  border: 2px solid var(--jungle-deep);
   border-radius: 9999px;
 }
 
-/* Galaxy cosmic grid overlay */
-.bg-cyber-grid {
-  background-size: 56px 56px;
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1d8054 0%, #8baf55 55%, #e8cb88 100%);
 }
 
-/* Galaxy Gradient Text */
-.text-neon-gradient {
-  background: var(--galaxy-gradient-text);
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(96, 125, 59, 0.75) var(--jungle-deep);
+}
+
+/* Warm sunlight gold editorial gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f2efe6 0%, #e8cb88 48%, #d6a84f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Galaxy Primary Gradient Button */
-.galaxy-btn-gradient {
-  background: var(--galaxy-button-gradient);
-  box-shadow: 0 0 28px -4px var(--galaxy-glow);
-  transition: transform 0.2s ease, filter 0.25s ease, box-shadow 0.25s ease;
-}
-
-.galaxy-btn-gradient:hover {
-  filter: brightness(1.12);
-  box-shadow: 0 0 38px -2px var(--galaxy-glow);
-}
-
-/* Subtle glass card */
-.glass-card {
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.52), rgba(7, 10, 24, 0.36));
+/* Deep smoky canopy glass surface */
+.jungle-glass {
+  background: linear-gradient(155deg, rgba(16, 42, 29, 0.74) 0%, rgba(11, 27, 19, 0.72) 60%, rgba(8, 22, 15, 0.78) 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(214, 168, 79, 0.16);
+  box-shadow: 0 18px 46px -22px rgba(4, 10, 7, 0.85), inset 0 1px 0 rgba(242, 239, 230, 0.05);
+}
+
+.jungle-glass-hover {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.38s ease,
+    background-color 0.32s ease;
+}
+
+.jungle-glass-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(214, 168, 79, 0.36);
+  box-shadow:
+    0 24px 52px -18px rgba(4, 12, 8, 0.92),
+    0 0 0 1px rgba(139, 175, 85, 0.12),
+    inset 0 1px 0 rgba(232, 203, 136, 0.14);
+}
+
+/* Natural dark slate-moss stone surface for trail stages & organic cards */
+.jungle-stone {
+  position: relative;
+  background-color: rgba(14, 30, 21, 0.82);
+  background-image:
+    linear-gradient(160deg, rgba(35, 58, 41, 0.36) 0%, rgba(11, 25, 18, 0.78) 55%, rgba(8, 19, 13, 0.92) 100%),
+    radial-gradient(circle at 18% 12%, rgba(139, 175, 85, 0.14), transparent 46%),
+    radial-gradient(circle at 86% 90%, rgba(101, 74, 50, 0.16), transparent 50%),
+    url('/images/jungle/stone-moss-texture.png');
+  background-size: cover, cover, cover, cover;
+  background-position: center;
+  background-blend-mode: normal, screen, normal, soft-light;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(139, 175, 85, 0.22);
+  box-shadow:
+    0 20px 44px -20px rgba(3, 10, 6, 0.88),
+    inset 0 1px 0 rgba(242, 239, 230, 0.08),
+    inset 0 -1px 0 rgba(4, 11, 7, 0.55);
+}
+
+/* Compatibility alias while remaining strictly nature-luxury (no neon) */
+.glass-card {
+  background: linear-gradient(155deg, rgba(16, 42, 29, 0.74) 0%, rgba(11, 27, 19, 0.72) 60%, rgba(8, 22, 15, 0.78) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(214, 168, 79, 0.16);
 }
 
 .glass-card-hover {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-  transform-style: preserve-3d;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.38s ease;
 }
 
 .glass-card-hover:hover {
-  border-color: var(--galaxy-border-accent);
-  box-shadow: 0 22px 52px -14px var(--galaxy-glow);
-  transform: perspective(900px) translateY(-4px) rotateX(1.5deg);
+  transform: translateY(-4px);
+  border-color: rgba(214, 168, 79, 0.36);
+  box-shadow: 0 24px 52px -18px rgba(4, 12, 8, 0.92);
 }
 
-/* 3D Perspective Stage & Floating Sticker Helpers */
-.perspective-stage {
-  perspective: 1100px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-/* Die-cut 3D Sticker Button Styling */
-.sticker-3d {
-  border: 2px solid rgba(255, 255, 255, 0.32);
+/* Refined emerald-to-moss primary button with warm sunlight gold hairline border */
+.jungle-btn-primary {
+  position: relative;
+  background: linear-gradient(135deg, #176b45 0%, #245f3e 52%, #2f5d3a 100%);
+  border: 1px solid rgba(214, 168, 79, 0.48);
+  color: #f2efe6;
   box-shadow:
-    0 6px 0 rgba(15, 23, 42, 0.85),
-    0 14px 28px -6px var(--galaxy-glow),
-    inset 0 1px 1px rgba(255, 255, 255, 0.45);
-  transform-style: preserve-3d;
+    0 12px 30px -12px rgba(4, 14, 9, 0.85),
+    inset 0 1px 0 rgba(232, 203, 136, 0.28),
+    inset 0 -1px 0 rgba(8, 22, 15, 0.4);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease,
+    box-shadow 0.28s ease,
+    filter 0.26s ease;
 }
 
-/* Receding 3D Perspective Floor Grid */
-@keyframes grid-scroll-3d {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 0 56px;
-  }
+.jungle-btn-primary:hover {
+  filter: brightness(1.08);
+  border-color: rgba(232, 203, 136, 0.78);
+  box-shadow:
+    0 16px 36px -12px rgba(4, 14, 9, 0.92),
+    0 0 24px -8px rgba(214, 168, 79, 0.28),
+    inset 0 1px 0 rgba(242, 239, 230, 0.38);
 }
 
-.grid-3d-floor {
-  background-size: 56px 56px;
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-  transform: perspective(650px) rotateX(68deg);
-  transform-origin: bottom center;
-  animation: grid-scroll-3d 2.4s linear infinite;
+/* Translucent smoky canopy secondary button */
+.jungle-btn-secondary {
+  background: rgba(11, 27, 19, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 239, 230, 0.18);
+  color: var(--jungle-cream);
+  box-shadow: 0 10px 26px -14px rgba(4, 12, 8, 0.8);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease,
+    background-color 0.26s ease,
+    color 0.26s ease;
 }
 
-/* Rotating 3D Wireframe Cube */
-@keyframes cube-spin-3d {
-  0% {
-    transform: rotateX(-18deg) rotateY(0deg) rotateZ(0deg);
+.jungle-btn-secondary:hover {
+  border-color: rgba(214, 168, 79, 0.45);
+  background: rgba(23, 52, 37, 0.76);
+  color: #f8eed2;
+}
+
+/* Organic botanical animations */
+@keyframes canopy-sway {
+  0%, 100% {
+    transform: rotate(-1.2deg) translate3d(0, 0, 0);
   }
   50% {
-    transform: rotateX(22deg) rotateY(180deg) rotateZ(12deg);
+    transform: rotate(1.6deg) translate3d(4px, 2px, 0);
+  }
+}
+
+@keyframes vine-drift {
+  0%, 100% {
+    transform: rotate(-1.8deg) translateX(0);
+  }
+  50% {
+    transform: rotate(1.8deg) translateX(5px);
+  }
+}
+
+@keyframes sunlight-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06) translate3d(8px, -6px, 0);
+  }
+}
+
+@keyframes scroll-thread {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0.25;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
   }
   100% {
-    transform: rotateX(-18deg) rotateY(360deg) rotateZ(0deg);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.2;
   }
 }
 
-.cube-3d {
-  transform-style: preserve-3d;
-  animation: cube-spin-3d 18s linear infinite;
+.animate-canopy-sway {
+  animation: canopy-sway 9s ease-in-out infinite;
+  transform-origin: top center;
 }
 
-.cube-3d-face {
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--galaxy-border-accent);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
-  backdrop-filter: blur(4px);
-  box-shadow: inset 0 0 18px var(--galaxy-glow);
+.animate-vine-drift {
+  animation: vine-drift 7.5s ease-in-out infinite;
+  transform-origin: top center;
 }
 
-/* Orbital Rotation Keyframes for Smooth GPU 60fps Continuous Rounding */
-@keyframes orbit-cw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.animate-sunlight-pulse {
+  animation: sunlight-pulse 10s ease-in-out infinite;
 }
 
-@keyframes orbit-ccw {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-.animate-orbit-cw {
-  animation: orbit-cw var(--orbit-duration, 42s) linear infinite;
-}
-
-.animate-orbit-ccw {
-  animation: orbit-ccw var(--orbit-duration, 42s) linear infinite;
+.animate-scroll-thread {
+  animation: scroll-thread 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-orbit-cw,
-  .animate-orbit-ccw,
-  .grid-3d-floor,
-  .cube-3d {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-canopy-sway,
+  .animate-vine-drift,
+  .animate-sunlight-pulse,
+  .animate-scroll-thread {
     animation: none;
   }
 }
 
-/* Hide default cursor on desktop when custom cursor is active */
+/* Hide default cursor on desktop when custom nature cursor is active */
 @media (pointer: fine) {
   body.custom-cursor-enabled,
   body.custom-cursor-enabled a,

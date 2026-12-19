@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Menu, X, Compass } from 'lucide-react';
 import { InstagramIcon } from './SocialIcons';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
   { id: 'home', label: 'Home' },
+  { id: 'basecamp', label: 'Basecamp' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
@@ -20,7 +21,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -38,7 +39,7 @@ export default function Navbar() {
           }
         });
       },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 }
+      { rootMargin: '-32% 0px -52% 0px', threshold: 0.05 }
     );
 
     sectionEls.forEach((el) => observer.observe(el));
@@ -56,13 +57,13 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 right-0 left-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <motion.nav
-        initial={{ y: -24, opacity: 0 }}
+        initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 sm:py-3 ${
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3.5 py-2 transition-all duration-300 sm:px-5 sm:py-2.5 ${
           scrolled
-            ? 'glass-card border-white/12 bg-[#060918]/85 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.8)]'
-            : 'border border-white/10 bg-[#060918]/50 backdrop-blur-md'
+            ? 'jungle-glass border-[#d6a84f]/24 bg-[#08160f]/82 shadow-[0_14px_40px_-14px_rgba(3,9,6,0.88)]'
+            : 'border border-[#f2efe6]/12 bg-[#08160f]/45 backdrop-blur-md'
         }`}
       >
         {/* Brand */}
@@ -72,21 +73,23 @@ export default function Navbar() {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="group flex items-center gap-2.5"
+          className="group flex shrink-0 items-center gap-2.5"
         >
-          <span className="galaxy-btn-gradient flex h-9 w-9 items-center justify-center rounded-xl font-display text-sm font-bold text-white transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#d6a84f]/45 bg-gradient-to-br from-[#176b45] via-[#215538] to-[#102a1d] font-display text-sm font-semibold tracking-wide text-[#f2efe6] shadow-[0_6px_18px_-8px_rgba(0,0,0,0.75)] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#e8cb88]/70">
             PG
           </span>
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-sm font-bold tracking-wide text-white sm:text-base">
+          <div className="flex flex-col leading-tight">
+            <span className="font-display text-sm font-semibold tracking-wide text-[#f2efe6] sm:text-[15px]">
               {PROFILE.name}
             </span>
-            <span className="font-mono text-[10px] text-cyan-300">{'<FullStack />'}</span>
+            <span className="font-mono text-[9.5px] tracking-[0.06em] text-[#b6c0b2] uppercase">
+              Full Stack Developer
+            </span>
           </div>
         </a>
 
         {/* Desktop Links */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {NAV_LINKS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -97,15 +100,17 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`relative rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive ? 'text-white' : 'text-slate-400 hover:text-slate-100'
+                  className={`relative block whitespace-nowrap rounded-xl px-2.5 py-1.5 text-[13px] font-medium transition-colors xl:px-3 ${
+                    isActive
+                      ? 'text-[#f8eed2]'
+                      : 'text-[#b6c0b2] hover:text-[#f2efe6]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-xl border border-cyan-300/40 bg-white/[0.08]"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute inset-0 -z-10 rounded-xl border border-[#d6a84f]/38 bg-[#176b45]/28"
                     />
                   )}
                   {item.label}
@@ -116,16 +121,17 @@ export default function Navbar() {
         </ul>
 
         {/* Desktop Right Actions */}
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <a
             href={PROFILE.socials.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-pink-500/40 hover:bg-pink-500/10 hover:text-pink-200"
-            aria-label="Instagram Profile"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#f2efe6]/12 bg-[#0b1b13]/65 px-2.5 py-2 text-xs font-medium text-[#e8cb88] transition hover:border-[#d6a84f]/45 hover:bg-[#173425]/70 hover:text-[#f8eed2] xl:px-3"
+            aria-label={`Instagram ${PROFILE.instagramHandle}`}
+            title={PROFILE.instagramHandle}
           >
-            <InstagramIcon className="h-3.5 w-3.5 text-pink-400" />
-            <span>{PROFILE.instagramHandle}</span>
+            <InstagramIcon className="h-3.5 w-3.5 text-[#d6a84f]" />
+            <span className="hidden xl:inline">{PROFILE.instagramHandle}</span>
           </a>
           <a
             href="#contact"
@@ -133,9 +139,9 @@ export default function Navbar() {
               e.preventDefault();
               handleNavClick('contact');
             }}
-            className="galaxy-btn-gradient inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white"
+            className="jungle-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <Compass className="h-3.5 w-3.5 text-[#e8cb88]" />
             <span>Connect</span>
           </a>
         </div>
@@ -145,7 +151,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-white/30"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d6a84f]/25 bg-[#0b1b13]/70 text-[#f2efe6] transition hover:border-[#d6a84f]/50"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -161,10 +167,10 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="glass-card mx-auto mt-2 max-w-6xl rounded-2xl border border-white/15 bg-[#060918]/95 p-4 shadow-2xl lg:hidden"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="jungle-glass mx-auto mt-2 max-w-6xl rounded-2xl border border-[#d6a84f]/22 bg-[#08160f]/94 p-4 shadow-2xl lg:hidden"
           >
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {NAV_LINKS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -177,8 +183,8 @@ export default function Navbar() {
                       }}
                       className={`block min-h-[42px] rounded-xl px-3 py-2.5 text-center text-sm font-medium transition ${
                         isActive
-                          ? 'border border-cyan-300/45 bg-white/10 text-white'
-                          : 'bg-white/[0.03] text-slate-300 hover:bg-white/10'
+                          ? 'border border-[#d6a84f]/42 bg-[#176b45]/30 text-[#f8eed2]'
+                          : 'border border-transparent bg-[#f2efe6]/[0.03] text-[#b6c0b2] hover:bg-[#176b45]/18 hover:text-[#f2efe6]'
                       }`}
                     >
                       {item.label}
@@ -188,14 +194,14 @@ export default function Navbar() {
               })}
             </ul>
 
-            <div className="mt-3 flex gap-2 border-t border-white/10 pt-3">
+            <div className="mt-3 flex gap-2 border-t border-[#d6a84f]/15 pt-3">
               <a
                 href={PROFILE.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-2.5 text-xs font-medium text-slate-200"
+                className="jungle-btn-secondary flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-medium"
               >
-                <InstagramIcon className="h-4 w-4 text-pink-400" />
+                <InstagramIcon className="h-4 w-4 text-[#d6a84f]" />
                 <span>{PROFILE.instagramHandle}</span>
               </a>
               <a
@@ -204,10 +210,10 @@ export default function Navbar() {
                   e.preventDefault();
                   handleNavClick('contact');
                 }}
-                className="galaxy-btn-gradient flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold text-white"
+                className="jungle-btn-primary flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold"
               >
-                <Sparkles className="h-4 w-4" />
-                <span>Contact Me</span>
+                <Compass className="h-4 w-4 text-[#e8cb88]" />
+                <span>Connect</span>
               </a>
             </div>
           </motion.div>
